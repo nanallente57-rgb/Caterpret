@@ -1,0 +1,386 @@
+[
+ {
+  "name": "Quadratic formula",
+  "source": "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+  "read": "x={\\frac{-b\\pm{\\sqrt{b^{2}-4a c}}}{2a}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.277
+ },
+ {
+  "name": "Normal distribution",
+  "source": "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}",
+  "read": "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^{2}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.318
+ },
+ {
+  "name": "Gaussian integral",
+  "source": "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt{\\pi}",
+  "read": "\\int_{-\\infty}^{\\infty}e^{-x^{2}}d x={\\sqrt{\\pi}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.266
+ },
+ {
+  "name": "Taylor series",
+  "source": "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n",
+  "read": "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^{n}",
+  "same": true,
+  "word": true,
+  "seconds": 0.291
+ },
+ {
+  "name": "Fourier transform",
+  "source": "\\hat{f}(\\xi)=\\int_{-\\infty}^{\\infty}f(x)\\,e^{-2\\pi i x\\xi}\\,dx",
+  "read": "\\hat{f}(\\xi)=\\int_{-\\infty}^{\\infty}f(x)e^{-2\\pi i x\\xi}d x",
+  "same": true,
+  "word": true,
+  "seconds": 0.284
+ },
+ {
+  "name": "Cauchy integral",
+  "source": "f(a)=\\frac{1}{2\\pi i}\\oint_{\\gamma}\\frac{f(z)}{z-a}\\,dz",
+  "read": "f(a)=\\frac{1}{2\\pi i}{\\oint}_{\\gamma}\\frac{f(z)}{z-a}d z",
+  "same": true,
+  "word": true,
+  "seconds": 0.297
+ },
+ {
+  "name": "Stokes theorem",
+  "source": "\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_{S}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}",
+  "read": "\\oint_{\\partial S}\\mathbf{F}\\cdot d\\mathbf{r}=\\iint_{S}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}",
+  "same": true,
+  "word": true,
+  "seconds": 0.326
+ },
+ {
+  "name": "Euler product",
+  "source": "\\zeta(s)=\\sum_{n=1}^{\\infty}\\frac{1}{n^s}=\\prod_{p}\\frac{1}{1-p^{-s}}",
+  "read": "\\zeta(s)=\\sum_{n=1}^{\\infty}\\frac{1}{n^{s}}=\\prod_{p}\\frac{1}{1-p^{-s}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.305
+ },
+ {
+  "name": "Limit of e",
+  "source": "\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n=e",
+  "read": "\\operatorname*{l i m}_{n\\to\\infty}\\biggl(1+\\frac{1}{n}\\biggr)^{n}=e",
+  "same": false,
+  "word": true,
+  "seconds": 0.29
+ },
+ {
+  "name": "Binomial theorem",
+  "source": "(x+y)^n=\\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^k",
+  "read": "(x+y)^{n}=\\sum_{k=0}^{n}{\\binom{n}{k}}x^{n-k}y^{k}",
+  "same": true,
+  "word": true,
+  "seconds": 0.292
+ },
+ {
+  "name": "Cauchy-Schwarz",
+  "source": "\\left(\\sum_{i=1}^{n}a_i b_i\\right)^2\\le\\left(\\sum_{i=1}^{n}a_i^2\\right)\\left(\\sum_{i=1}^{n}b_i^2\\right)",
+  "read": "\\bigg(\\sum_{i=1}^{n}a_{i}b_{i}\\bigg)^{2}\\leq\\bigg(\\sum_{i=1}^{n}a_{i}^{2}\\bigg)\\bigg(\\sum_{i=1}^{n}b_{i}^{2}\\bigg)",
+  "same": false,
+  "word": true,
+  "seconds": 0.374
+ },
+ {
+  "name": "Rotation matrix",
+  "source": "R(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}",
+  "read": "R(\\theta)=\\left(\\begin{matrix}{\\operatorname{c o s}\\theta}&{-\\operatorname{s i n}\\theta}\\\\ {\\operatorname{s i n}\\theta}&{\\operatorname{c o s}\\theta}\\\\ \\end{matrix}\\right)",
+  "same": true,
+  "word": true,
+  "seconds": 0.338
+ },
+ {
+  "name": "Determinant",
+  "source": "\\det(A)=\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc",
+  "read": "\\operatorname*{d e t}(A)={\\left|\\begin{array}{l l}{a}&{b}\\\\ {c}&{d}\\end{array}\\right|}=a d-b c",
+  "same": true,
+  "word": true,
+  "seconds": 0.33
+ },
+ {
+  "name": "Piecewise",
+  "source": "|x|=\\begin{cases}x,&x\\ge 0\\\\-x,&x<0\\end{cases}",
+  "read": "|x|=\\left\\{\\begin{array}{l l}{x,}&{x\\geq0}\\\\ {-x,}&{x<0}\\end{array}\\right.",
+  "same": true,
+  "word": true,
+  "seconds": 0.307
+ },
+ {
+  "name": "Eigenvalues",
+  "source": "A\\mathbf{v}=\\lambda\\mathbf{v}",
+  "read": "A\\mathbf{v}=\\lambda\\mathbf{v}",
+  "same": true,
+  "word": true,
+  "seconds": 0.257
+ },
+ {
+  "name": "Laplace transform",
+  "source": "F(s)=\\int_{0}^{\\infty}f(t)e^{-st}\\,dt",
+  "read": "F(s)=\\int_{0}^{\\infty}f(t)e^{-s t}d t",
+  "same": true,
+  "word": true,
+  "seconds": 0.266
+ },
+ {
+  "name": "Schrodinger",
+  "source": "i\\hbar\\frac{\\partial}{\\partial t}\\Psi(\\mathbf{r},t)=\\left[-\\frac{\\hbar^2}{2m}\\nabla^2+V(\\mathbf{r},t)\\right]\\Psi(\\mathbf{r},t)",
+  "read": "i\\hbar\\frac{\\partial}{\\partial t}\\Psi(\\mathbf{r},t)=\\Bigg[-\\frac{\\hbar^{2}}{2m}\\nabla^{2}+V(\\mathbf{r},t)\\Bigg]\\Psi(\\mathbf{r},t)",
+  "same": true,
+  "word": true,
+  "seconds": 0.358
+ },
+ {
+  "name": "Gauss law",
+  "source": "\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}",
+  "read": "\\nabla\\cdot\\mathbf{E}={\\frac{\\rho}{\\varepsilon_{0}}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.269
+ },
+ {
+  "name": "Ampere-Maxwell",
+  "source": "\\nabla\\times\\mathbf{B}=\\mu_0\\mathbf{J}+\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}",
+  "read": "\\nabla\\times\\mathbf{B}=\\mu_{0}\\mathbf{J}+\\mu_{0}\\varepsilon_{0}\\frac{\\partial\\mathbf{E}}{\\partial t}",
+  "same": true,
+  "word": true,
+  "seconds": 0.32
+ },
+ {
+  "name": "Einstein field",
+  "source": "R_{\\mu\\nu}-\\frac{1}{2}Rg_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}",
+  "read": "R_{\\mu\\nu}-\\frac{1}{2}R g_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\frac{8\\pi G}{c^{4}}T_{\\mu\\nu}",
+  "same": true,
+  "word": true,
+  "seconds": 0.321
+ },
+ {
+  "name": "Lorentz factor",
+  "source": "\\gamma=\\frac{1}{\\sqrt{1-\\frac{v^2}{c^2}}}",
+  "read": "\\gamma={\\frac{1}{\\sqrt{1-{\\frac{v^{2}}{c^{2}}}}}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.259
+ },
+ {
+  "name": "Planck law",
+  "source": "B_\\nu(T)=\\frac{2h\\nu^3}{c^2}\\frac{1}{e^{h\\nu/k_BT}-1}",
+  "read": "B_{\\nu}(T)=\\frac{2h\\nu^{3}}{c^{2}}\\frac{1}{e^{h\\nu/k_{B}T}-1}",
+  "same": true,
+  "word": true,
+  "seconds": 0.314
+ },
+ {
+  "name": "Navier-Stokes",
+  "source": "\\rho\\left(\\frac{\\partial\\mathbf{u}}{\\partial t}+\\mathbf{u}\\cdot\\nabla\\mathbf{u}\\right)=-\\nabla p+\\mu\\nabla^2\\mathbf{u}+\\mathbf{f}",
+  "read": "\\rho\\bigg(\\frac{\\partial\\mathbf{u}}{\\partial t}+\\mathbf{u}\\cdot\\nabla\\mathbf{u}\\bigg)=-\\nabla p+\\mu\\nabla^{2}\\mathbf{u}+\\mathbf{f}",
+  "same": true,
+  "word": true,
+  "seconds": 0.334
+ },
+ {
+  "name": "Heat equation",
+  "source": "\\frac{\\partial T}{\\partial t}=\\alpha\\frac{\\partial^2T}{\\partial x^2}",
+  "read": "\\frac{\\partial T}{\\partial t}=\\alpha\\frac{\\partial^{2}T}{\\partial x^{2}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.268
+ },
+ {
+  "name": "Uncertainty",
+  "source": "\\Delta x\\,\\Delta p\\ge\\frac{\\hbar}{2}",
+  "read": "\\Delta x\\Delta p\\geq\\frac{\\hbar}{2}",
+  "same": true,
+  "word": true,
+  "seconds": 0.271
+ },
+ {
+  "name": "Boltzmann entropy",
+  "source": "S=k_B\\ln\\Omega",
+  "read": "S=k_{B}\\mathrm{l n}\\Omega",
+  "same": true,
+  "word": true,
+  "seconds": 0.26
+ },
+ {
+  "name": "Partition function",
+  "source": "Z=\\sum_{i}e^{-\\beta E_i}",
+  "read": "Z=\\sum_{i}e^{-\\beta E_{i}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.264
+ },
+ {
+  "name": "Bragg",
+  "source": "n\\lambda=2d\\sin\\theta",
+  "read": "n\\lambda=2d\\sin\\theta",
+  "same": true,
+  "word": true,
+  "seconds": 0.256
+ },
+ {
+  "name": "Scherrer",
+  "source": "D=\\frac{K\\lambda}{\\beta\\cos\\theta}",
+  "read": "D=\\frac{K\\lambda}{\\beta\\cos\\theta}",
+  "same": true,
+  "word": true,
+  "seconds": 0.243
+ },
+ {
+  "name": "Hall-Petch",
+  "source": "\\sigma_y=\\sigma_0+\\frac{k_y}{\\sqrt{d}}",
+  "read": "\\sigma_{y}=\\sigma_{0}+\\frac{k_{y}}{\\sqrt{d}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.276
+ },
+ {
+  "name": "Avrami",
+  "source": "X=1-\\exp\\left(-kt^n\\right)",
+  "read": "X=1-\\exp(-k t^{n})",
+  "same": true,
+  "word": true,
+  "seconds": 0.244
+ },
+ {
+  "name": "Arrhenius",
+  "source": "D=D_0\\exp\\left(-\\frac{Q}{RT}\\right)",
+  "read": "D=D_{0}\\mathrm{e x p}\\biggl(-\\frac{Q}{R T}\\biggr)",
+  "same": true,
+  "word": true,
+  "seconds": 0.28
+ },
+ {
+  "name": "Fick second law",
+  "source": "\\frac{C_x-C_0}{C_s-C_0}=1-\\operatorname{erf}\\left(\\frac{x}{2\\sqrt{Dt}}\\right)",
+  "read": "\\frac{C_{x}-C_{0}}{C_{s}-C_{0}}=1-\\operatorname{e r f}\\left(\\frac{x}{2\\sqrt{D t}}\\right)",
+  "same": true,
+  "word": true,
+  "seconds": 0.31
+ },
+ {
+  "name": "Gibbs energy",
+  "source": "\\Delta G=\\Delta H-T\\Delta S",
+  "read": "\\Delta G=\\Delta H-T\\Delta S",
+  "same": true,
+  "word": true,
+  "seconds": 0.257
+ },
+ {
+  "name": "Nernst",
+  "source": "E=E^{\\circ}-\\frac{RT}{nF}\\ln Q",
+  "read": "E=E^{\\circ}-\\frac{R T}{n F}\\mathrm{l n}Q",
+  "same": true,
+  "word": true,
+  "seconds": 0.267
+ },
+ {
+  "name": "Butler-Volmer",
+  "source": "j=j_0\\left[\\exp\\left(\\frac{\\alpha_a nF\\eta}{RT}\\right)-\\exp\\left(-\\frac{\\alpha_c nF\\eta}{RT}\\right)\\right]",
+  "read": "j=j_{0}\\Big[\\exp\\Big(\\frac{\\alpha_{a}n F\\eta}{R T}\\Big)-\\exp\\Big(-\\frac{\\alpha_{c}n F\\eta}{R T}\\Big)\\Big]",
+  "same": true,
+  "word": true,
+  "seconds": 0.356
+ },
+ {
+  "name": "Michaelis-Menten",
+  "source": "v=\\frac{V_{\\max}[S]}{K_m+[S]}",
+  "read": "v=\\frac{V_{\\mathrm{m a x}}[S]}{K_{m}+[S]}",
+  "same": false,
+  "word": true,
+  "seconds": 0.282
+ },
+ {
+  "name": "Bayes",
+  "source": "P(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)}",
+  "read": "P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}",
+  "same": true,
+  "word": true,
+  "seconds": 0.276
+ },
+ {
+  "name": "Standard deviation",
+  "source": "s=\\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar{x})^2}",
+  "read": "s=\\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_{i}-\\overline{{x}})^{2}}",
+  "same": false,
+  "word": true,
+  "seconds": 0.301
+ },
+ {
+  "name": "Correlation",
+  "source": "r=\\frac{\\sum(x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum(x_i-\\bar{x})^2\\sum(y_i-\\bar{y})^2}}",
+  "read": "r=\\frac{\\sum(x_{i}-\\overline{{x}})(y_{i}-\\overline{{y}})}{\\sqrt{\\sum{(x_{i}-\\overline{{x}})}^{2}\\sum{(y_{i}-\\overline{{y}})}^{2}}}",
+  "same": false,
+  "word": true,
+  "seconds": 0.33
+ },
+ {
+  "name": "Softmax",
+  "source": "\\sigma(\\mathbf{z})_i=\\frac{e^{z_i}}{\\sum_{j=1}^{K}e^{z_j}}",
+  "read": "\\sigma(\\mathbf{z})_{i}=\\frac{e^{z_{i}}}{\\sum_{j=1}^{K}e^{z_{j}}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.302
+ },
+ {
+  "name": "Attention",
+  "source": "\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\left(\\frac{QK^{T}}{\\sqrt{d_k}}\\right)V",
+  "read": "\\mathrm{A t t e n t i o n}(Q,K,V)=\\mathrm{s o f t m a x}\\Bigg(\\frac{Q K^{T}}{\\sqrt{d_{k}}}\\Bigg)V",
+  "same": true,
+  "word": true,
+  "seconds": 0.345
+ },
+ {
+  "name": "Cross entropy",
+  "source": "L=-\\frac{1}{N}\\sum_{i=1}^{N}\\left[y_i\\log\\hat{y}_i+(1-y_i)\\log(1-\\hat{y}_i)\\right]",
+  "read": "L=-\\frac{1}{N}\\sum_{i=1}^{N}\\left[y_{i}\\mathrm{l o g}\\hat{y}_{i}+(1-y_{i})\\mathrm{l o g}(1-\\hat{y}_{i})\\right]",
+  "same": true,
+  "word": true,
+  "seconds": 0.366
+ },
+ {
+  "name": "KL divergence",
+  "source": "D_{KL}(P\\parallel Q)=\\sum_{x}P(x)\\log\\frac{P(x)}{Q(x)}",
+  "read": "D_{K L}(P\\parallel Q)=\\sum_{x}P(x)\\mathrm{l o g}\\frac{P(x)}{Q(x)}",
+  "same": true,
+  "word": true,
+  "seconds": 0.296
+ },
+ {
+  "name": "Black-Scholes",
+  "source": "\\frac{\\partial V}{\\partial t}+\\frac{1}{2}\\sigma^2S^2\\frac{\\partial^2V}{\\partial S^2}+rS\\frac{\\partial V}{\\partial S}-rV=0",
+  "read": "\\frac{\\partial V}{\\partial t}+\\frac{1}{2}\\sigma^{2}S^{2}\\frac{\\partial^{2}V}{\\partial S^{2}}+r S\\frac{\\partial V}{\\partial S}-r V=0",
+  "same": true,
+  "word": true,
+  "seconds": 0.337
+ },
+ {
+  "name": "Von Mises",
+  "source": "\\sigma_v=\\sqrt{\\frac{(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2}{2}}",
+  "read": "\\sigma_{v}=\\sqrt{\\frac{\\left(\\sigma_{1}-\\sigma_{2}\\right)^{2}+\\left(\\sigma_{2}-\\sigma_{3}\\right)^{2}+\\left(\\sigma_{3}-\\sigma_{1}\\right)^{2}}{2}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.362
+ },
+ {
+  "name": "Transfer function",
+  "source": "H(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}",
+  "read": "H(s)=\\frac{\\omega_{n}^{2}}{s^{2}+2\\zeta\\omega_{n}s+\\omega_{n}^{2}}",
+  "same": true,
+  "word": true,
+  "seconds": 0.294
+ },
+ {
+  "name": "Continued fraction",
+  "source": "\\phi=1+\\cfrac{1}{1+\\cfrac{1}{1+\\cfrac{1}{1+\\cdots}}}",
+  "read": "\\phi=1+{\\frac{1}{1+{\\frac{1}{1+{\\frac{1}{\\cdots}}}}}}}",
+  "same": false,
+  "word": false,
+  "seconds": 0.283
+ }
+]

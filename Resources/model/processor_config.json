@@ -1,0 +1,31 @@
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "ImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_pixels": 1003520,
+    "merge_size": 2,
+    "min_pixels": 112896,
+    "patch_size": 14,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 1003520,
+      "shortest_edge": 112896
+    },
+    "temporal_patch_size": 1
+  },
+  "processor_class": "PaddleOCRVLProcessor"
+}

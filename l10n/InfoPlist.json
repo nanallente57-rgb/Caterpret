@@ -1,0 +1,14 @@
+{
+ "zh-Hant": {
+  "NSMicrophoneUsageDescription": "聽聲翻譯選「麥克風」時，把你聽到的話變成字幕。聲音不會離開這台 Mac。",
+  "NSSpeechRecognitionUsageDescription": "用來把聲音變成字幕。聲音不會離開這台 Mac。"
+ },
+ "zh-Hans": {
+  "NSMicrophoneUsageDescription": "听声翻译选“麦克风”时，把你听到的话变成字幕。声音不会离开这台 Mac。",
+  "NSSpeechRecognitionUsageDescription": "用来把声音变成字幕。声音不会离开这台 Mac。"
+ },
+ "en": {
+  "NSMicrophoneUsageDescription": "When Live Captions listens to the microphone, it turns what is said into captions. The sound never leaves this Mac.",
+  "NSSpeechRecognitionUsageDescription": "This turns speech into captions. The sound never leaves this Mac."
+ }
+}

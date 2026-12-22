@@ -1,0 +1,172 @@
+<p align="center"><img src="docs/images/icon.png" width="128" alt="Picral 圖示"></p>
+
+<h1 align="center">Picral</h1>
+
+<p align="center"><b>框選公式，貼到 Word 就能改。</b><br>
+英文看不順就截圖翻譯，演講聽不懂就開字幕。一個人讀論文太悶，還有 AI 娘陪你。</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>下載 Mac 版</b></a> · macOS 26 以上 · Apple 晶片 · 中文介面 · 免費
+</p>
+
+<p align="center"><a href="README.md">English</a> · 繁體中文 · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p align="center"><img src="docs/images/zh-TW/hero.gif" width="820" alt="框選論文裡的公式，不到一秒就辨識完，在文件裡按 Command-V 貼上，再改掉其中一個符號"></p>
+
+<p align="center"><sub>App 的視窗和辨識結果都是真的，旁邊的論文和文件是畫出來的。</sub></p>
+
+## 為什麼用 Picral
+
+- **公式不用再重打。** 框一下，0.3 秒讀完，貼到 Word 就是能改的方程式。
+- **看不懂、聽不懂，都能翻。** 框一段文字就有譯文；演講、影片、會議，邊聽邊出雙語字幕。
+- **離線、免費、不用註冊。** 裝好以後不用連網，論文留在你的 Mac，也沒有次數限制。程式碼公開。
+- **有 AI 娘陪你讀。** Claude 娘、GPT 龍娘和 Gemini 娘會從字幕框後面探出頭來，喝茶、偷看、打瞌睡，一個字都不會擋到。
+
+<p align="center"><img src="docs/images/ai-chan.gif" width="820" alt="Claude 娘、GPT 龍娘和 Gemini 娘輪流從字幕框後面慢慢伸出頭來，喝珍奶、遮臉、喝茶、揮螢光棒，再縮回去"></p>
+
+<p align="center"><sub>這是她們在 App 裡的實際動作，錄下來剪在一起的。</sub></p>
+
+## 看得到的公式，都拿得到
+
+從 PDF 複製公式，貼出來不是圖片，就是一串亂碼。最後只好在 Word 裡一個分數、一個根號慢慢拼。
+
+- **哪裡的公式都行。** PDF、投影片、網頁、暫停的影片，看得到就框得到。
+- **貼上的是真的方程式。** 不是圖片。在 Word 裡點進去，哪個符號要改就改哪個。
+- **也可以拿 LaTeX。** Word 和 LaTeX 一鍵切換，複製前還能先修改。
+
+![Picral 讀出來的九條公式：薛丁格方程式、旋轉矩陣、Navier–Stokes、Butler–Volmer、Attention 等](docs/images/gallery.png)
+
+## 不只公式，文字也讀
+
+**看到的，截圖翻譯：⌃⌘T。** 框一段文字，圖片裡的、掃描檔裡的都可以。原文和譯文一起出來，讀錯了、翻錯了都能直接改。
+
+讀到中文時，會照你平常用的繁體或簡體顯示。想換的話，按一下文字旁邊的「繁／简」。
+
+![框選一段英文，讀出原文並翻成中文](docs/images/zh-TW/translate.png)
+
+**聽到的，即時字幕：⌃⌘L。** 線上演講、影片、會議，雙語字幕浮在所有視窗上面。聽完可以複製或儲存逐字稿。
+
+![英文演講，下方是中英雙語字幕](docs/images/zh-TW/captions.png)
+
+聽得懂英文、日文、韓文、中文、粵語、法文、德文和西班牙文。
+
+## 一個人讀論文，也有人陪
+
+AI 娘是同好替各家 AI 畫的擬人形象。在 Picral 裡，她們會跟著你正在做的事動起來。
+
+- **讀文字的時候**，她皺著眉頭認真看，翻好了就笑。
+- **聽演講的時候**，她站在逐字稿旁邊一起聽。
+- **開字幕的時候**，框在螢幕下方，她從後面慢慢伸出頭來；框在上方，她在底下盪鞦韆，GPT 龍娘的鞦韆還掛在月亮裡；框在兩側，字幕變成直排的窄條，她就從頂上探頭。
+- **字幕暫停**，她就睡著了。
+- **點她一下**，她會躲起來，只露出一點頭髮；再點一下，她又換個姿勢回來。想專心的時候，讓她躲著就好。
+
+![字幕框旁邊的 Claude 娘、GPT 龍娘和 Gemini 娘](docs/images/zh-TW/bars.png)
+
+每位都有自己的配色，淺色和深色都有。她在的時候，視窗就換成她的顏色。想固定用一種外觀，到「設定 → 外觀」選就好。
+
+![三個 Picral 視窗：公式旁邊是 Claude 娘，翻譯旁邊是 GPT 龍娘，逐字稿旁邊是 Gemini 娘](docs/images/zh-TW/characters.png)
+
+**Claude 娘的花樣特別多。** 截公式的時候，GPT 和 Gemini 各有兩張圖輪流出場，Claude 有三十幾張。這個 App 有一大半是和 Claude 一起寫的，她好像趁機幫自己多塞了一些：有時候拿著放大鏡，有時候抱著筆電趕工，有時候端出生日蛋糕，有時候戴上貓耳，出錯了還有別的花樣。GPT 和 Gemini 還不知道這件事。
+
+![公式旁邊的 Claude 娘：拿放大鏡、打筆電、端蛋糕、戴貓耳](docs/images/zh-TW/surprises.png)
+
+**怎麼見到她們？** 填了哪一家的 API 金鑰，就是哪一位來。沒有金鑰也見得到，只是她們躲起來了。提示：到設定裡找到你的模型，敲敲門，多敲幾下。
+
+<sub>非官方的同人創作。[作者和出處](Resources/mascots/NOTICE.md)</sub>
+
+## 讀得準不準？
+
+我排了 48 條公式，涵蓋數學、物理、材料、統計和機器學習，截圖讓 Picral 讀一遍。
+
+| | |
+|---|---|
+| 讀對 | **48 條裡 47 條** |
+| 能變成 Word 方程式 | **48 條裡 47 條** |
+| 一條要多久 | **0.3 秒**（M4 Pro）；第一條要等模型打開，約 2 秒 |
+
+讀錯的那條是層層相疊的連分數。能不能變成方程式，是用 Word 自己的轉換功能測的。[題目](docs/tools/formulas.json)、[結果](docs/tools/results.json)和[測試程式](docs/tools/bench.py)都放在這裡。
+
+這些都是清楚的印刷公式。手寫的難很多，之前測 15 條只讀對 6 條。
+
+## 論文留在你的 Mac
+
+- 公式由跑在你 Mac 上的模型辨識，翻譯和語音辨識用 macOS 內建的。
+- 什麼都不會上傳。只有你自己選了雲端模型（Claude、OpenAI 或 Gemini）、填了自己的 API 金鑰，截圖才會送出去。
+- 只需要一個權限：「螢幕與系統錄音」，用來截圖，也用來聽要上字幕的聲音。要替麥克風收到的聲音上字幕，才會用到麥克風。
+- Picral 只會下載模型這一個檔案，來源是 Hugging Face，或 ModelScope 上的同一份。檔案檢查過才會使用。
+- 模型用到才會打開，10 分鐘沒用就自己關掉，不會一直佔著記憶體。
+
+## 記三組快捷鍵就好
+
+<img src="docs/images/zh-TW/menu.png" width="327" align="right" alt="Picral 的選單：公式辨識、截圖翻譯、聽聲翻譯">
+
+| | |
+|---|---|
+| **⌃⌘M** | 公式變成 Word 或 LaTeX |
+| **⌃⌘T** | 翻譯螢幕上的一塊 |
+| **⌃⌘L** | 開關即時字幕 |
+
+前兩組加按 ⌥，就改用你已經複製好的圖片。
+
+Picral 平常待在選單列。介面有正體中文、简体中文和 English。
+
+<br clear="right">
+
+## 安裝
+
+1. 從 [Releases](../../releases/latest) 下載 `Picral.zip`（約 130 MB），解壓縮後把 Picral 拖到「應用程式」。
+2. 打開它。第一次會被 macOS 擋下，因為這個 App 沒有經過蘋果公證。到「系統設定 › 隱私權與安全性」按「強制打開」。[蘋果的說明在這裡。](https://support.apple.com/zh-tw/102445)
+3. 在打開的視窗按「下載」，把模型抓下來。800 MB，只要一次，中途可以暫停，之後再繼續。
+
+<p align="center"><img src="docs/images/zh-TW/download.png" width="640" alt="Picral 的視窗，正在下載模型，旁邊有暫停按鈕"></p>
+
+這樣就好了。不用裝 Python，也不用打指令。
+
+沒有模型也能用字幕和翻譯，翻譯會改用 macOS 內建的辨識來讀文字。macOS 可能會請你下載它自己的語言檔。
+
+## 什麼時候該用別的
+
+- **你用 Windows 或 Linux：** [OpenMathpix](https://github.com/JhuoW/OpenMathpix) 免費、可以離線，也能複製成 Word 方程式。
+- **你要轉整份 PDF，或常常要讀手寫：** 這是 [Mathpix](https://mathpix.com/pricing/snip) 的強項。免費版每個月可以用 10 張圖和 10 頁 PDF。
+
+<sub>2026 年 12 月查的。</sub>
+
+## 名字的由來
+
+把鋼材磨到像鏡子一樣亮，放到顯微鏡下，幾乎什麼都看不到。用 **picral**（苦味酸酒精溶液，一種黃色的侵蝕劑）處理過，裡面一層一層的組織才會浮現，清楚得可以讀。
+
+組織一直都在，只是少了一樣東西讓它看得懂。Picral 對你的螢幕做的，就是這件事。
+
+picral 最擅長顯現的組織叫做珠光體，英文是 pearlite，也就是我另一個 App 的名字：[Pearlite](https://github.com/nanallente57-rgb/Pearlite) 專門畫論文圖。
+
+## 先說清楚
+
+- 模型可以在「設定 › 辨識」移除。Pearlite 也能用同一份。
+- 這是第一個版本。公式讀錯時，請附上截圖[回報](../../issues)，這種回報最有幫助。
+- 用 Word for Mac 16 測過。分段函數貼到 Word 後，欄位可能變成置中，不是靠左。
+- 專業詞可能翻錯，因為 macOS 的翻譯是給一般用途的，例如「常態分布」會翻成「正態分佈」。引用前請自己核對。
+- 雲端模型還沒有用真的金鑰測過，因為我手上沒有。你有在用的話，請[告訴我](../../issues)能不能用。Ollama 和 LM Studio 的測試也還不多。
+
+## 從原始碼建立
+
+需要 Xcode Command Line Tools 和 [Python 3.14](https://www.python.org/downloads/macos/)。`build.sh` 會把用得到的 Python 放進 App。
+
+```bash
+python3.14 -m venv .venv && .venv/bin/pip install -r engine/requirements.txt
+```
+
+```bash
+zsh build.sh --install
+```
+
+整個 App 用 Swift 寫成，不需要 Xcode。
+
+## 授權
+
+程式碼和圖示採用 [MIT 授權](LICENSE)。
+
+**AI 娘的圖不是 MIT。** 這些是 ApprenTice、lmy414、「Claude大小姐的日记本」、CatVinci Studio、wangshenze、P1antera 等人依 ZipZipPipe（胖次狐）的設計做的同人圖，幾乎都採用 CC BY-NC-SA 4.0（[每張圖是誰畫的](Resources/mascots/NOTICE.md)）：可以分享，但要標明作者、用同樣的授權，而且不能商用。要做商用版本，請先把這些圖刪掉，App 沒有它們也能正常使用。
+
+公式排版用 [Temml](https://temml.org)（MIT）；辨識用 [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL)（Apache 2.0），由 [mlx-vlm](https://github.com/Blaizzy/mlx-vlm)（MIT）執行。[App 裡其他的開源軟體](THIRD_PARTY_LICENSES.md)。
+
+Word 是 Microsoft 的商標。Picral 和 Microsoft、Anthropic、OpenAI、Google，以及這裡提到的其他公司都沒有關係。
