@@ -57,7 +57,7 @@ if args.count >= 3 {
         let sem = DispatchSemaphore(value: 0)
         Task {
             do {
-                let r = try await recognizer.recognize(png: url), latex = Chinese.fit(r.latex)
+                let r = try await Settings.handFirst ? PaddleRecognizer.shared.recognize(png: url, hand: true) : recognizer.recognize(png: url), latex = Chinese.fit(r.latex)
                 let mml = (try? MathConverter(temmlURL: temml!).wordMathML(fromLaTeX: latex)) ?? "(conversion failed)"
                 printJSON(["latex": latex, "seconds": r.seconds, "note": r.note, "wordMathML": mml])
             } catch {

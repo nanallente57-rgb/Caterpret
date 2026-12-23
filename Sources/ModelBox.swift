@@ -6,6 +6,7 @@ struct ModelBox: View {
     @ObservedObject private var main = ModelStore.shared
     @ObservedObject private var hand = ModelStore.hand
     @AppStorage(ModelStore.handKey) private var wantsHand = false
+    @AppStorage(Settings.handFirstKey) private var handFirst = false
     /// The settings also say what is installed, and can remove it
     var inSettings = false
 
@@ -16,17 +17,26 @@ struct ModelBox: View {
         if inSettings || main.state != .installed || main.justInstalled {
             ModelRow(store: main, inSettings: inSettings, words: .main) {
                 if main.state == .missing, hand.state != .installed {
-                    Toggle(isOn: $wantsHand) {
-                        HStack(spacing: 6) {
-                            Text(T("也要讀手寫公式"))
-                            Text(T("多 \(hand.files.megabytes)，之後也能再加")).font(.callout).foregroundStyle(.secondary)
-                        }
-                    }
-                    .toggleStyle(.checkbox).padding(.leading, 36)
+                    tick($wantsHand, T("也要讀手寫公式"), T("多 \(hand.files.megabytes)，之後也能再加"))
                 }
             }
         }
-        if inSettings ? main.state == .installed : hand.isBusy || hand.justInstalled { ModelRow(store: hand, inSettings: inSettings, words: .hand) { EmptyView() } }
+        if inSettings ? main.state == .installed : hand.isBusy || hand.justInstalled {
+            ModelRow(store: hand, inSettings: inSettings, words: .hand) {
+                if hand.state == .installed { tick($handFirst, T("平常大多讀手寫"), T("勾了就不用每次按")) }
+            }
+        }
+    }
+
+    /// A small choice that belongs to the line above it
+    private func tick(_ on: Binding<Bool>, _ title: String, _ detail: String) -> some View {
+        Toggle(isOn: on) {
+            HStack(spacing: 6) {
+                Text(title)
+                Text(detail).font(.callout).foregroundStyle(.secondary)
+            }
+        }
+        .toggleStyle(.checkbox).padding(.leading, 36)
     }
 }
 
@@ -43,7 +53,7 @@ private struct ModelRow<More: View>: View {
                   about: { T("\($0)，只要一次。之後都不用連網。") }, have: { T("PaddleOCR-VL 1.6，\($0)，不用連網。") })
         }
         static var hand: Words {
-            Words(symbol: "pencil.line", get: { T("手寫公式") }, loading: { T("正在下載手寫公式的模型") }, installed: { T("手寫公式") }, ready: { T("可以讀手寫公式了") }, use: { T("讀完公式，按截圖上面的「手寫」。") },
+            Words(symbol: "pencil.line", get: { T("手寫公式") }, loading: { T("正在下載手寫公式的模型") }, installed: { T("手寫公式") }, ready: { T("可以讀手寫公式了") }, use: { T("哪一條讀錯了，按一下截圖上面的「手寫」。") },
                   remove: { T("要移除手寫公式的模型嗎？") }, removed: { T("之後要用，得再下載一次。") },
                   about: { T("\($0)，手寫的讀得更準。限非商業使用。") }, have: { T("screen2tex，\($0)，限非商業使用。") })
         }
@@ -95,7 +105,10 @@ private struct ModelRow<More: View>: View {
             }
         case .installed:
             if inSettings {
-                row(words.installed(), words.have(store.files.megabytes), "checkmark.circle.fill", .green) { Button(T("移除…")) { askRemove = true } }
+                VStack(alignment: .leading, spacing: 9) {
+                    row(words.installed(), words.have(store.files.megabytes), "checkmark.circle.fill", .green) { Button(T("移除…")) { askRemove = true } }
+                    more()
+                }
             } else if store.justInstalled {
                 row(words.ready(), words.use(), "checkmark.circle.fill", .green) { EmptyView() }
             }

@@ -291,20 +291,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         recognizeAgain()
     }
 
-    /// 公式視窗的「印刷｜手寫」
+    /// 公式視窗的「印刷｜手寫」：只重讀這一張，下一張照設定
     private func pick(hand: Bool) {
-        Settings.handwritten = hand
-        recognizeAgain()
+        recognizeAgain(hand: hand)
     }
 
-    private func recognizeAgain() {
+    private func recognizeAgain(hand: Bool? = nil) {
         guard let lastCapture, (try? lastCapture.write(to: Settings.lastCaptureURL)) != nil else { return }
-        process(Settings.lastCaptureURL)
+        process(Settings.lastCaptureURL, hand: hand ?? panel.model.hand)
     }
 
-    private func process(_ png: URL) {
+    private func process(_ png: URL, hand: Bool? = nil) {
+        let hand = (hand ?? Settings.handFirst) && Settings.canReadHand
         lastCapture = try? Data(contentsOf: png)
-        panel.showCapture(png)
+        panel.showCapture(png, hand: hand)
         var recognizer = Settings.engine.recognizer
         // No API key yet, but the app's own model is there: use it instead of failing.
         if Settings.engine == .cloud, CloudService.current.key == nil, Engine.builtin.ready {
@@ -313,7 +313,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         Task { @MainActor in
             do {
-                let r = try await recognizer.recognize(png: png)
+                let r = try await hand ? PaddleRecognizer.shared.recognize(png: png, hand: true) : recognizer.recognize(png: png)
                 let mode = Settings.outputMode
                 let ok = copy(Chinese.fit(r.latex), as: mode)
                 Diag.log(String(format: "recognized in %.2fs, copied=%@ (%@)", r.seconds, ok ? "yes" : "no", mode.rawValue))

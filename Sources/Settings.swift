@@ -99,11 +99,11 @@ enum Settings {
     static var handModel: String {
         env["CATERPRET_HAND_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelFiles.hand.name)").path
     }
-    /// 印刷 or 手寫, as it was left in the formula window. Without the second model everything is read as print
-    static var handwritten: Bool {
-        get { (env["CATERPRET_HAND"].map { $0 == "1" } ?? d.bool(forKey: "handwritten")) && ModelFiles.hand.isInstalled }
-        set { d.set(newValue, forKey: "handwritten") }
-    }
+    /// For those who mostly read handwriting: every formula goes to that model first (Settings › Recognition). Normally it
+    /// only reads a screenshot again when 手寫 is clicked in the formula window, and the next one starts as print
+    static let handFirstKey = "handFirst"
+    static var handFirst: Bool { (env["CATERPRET_HAND"].map { $0 == "1" } ?? d.bool(forKey: handFirstKey)) && canReadHand }
+    static var canReadHand: Bool { engine == .builtin && ModelFiles.hand.isInstalled }
     /// Minutes the local model stays loaded after the last snip (frees ~1.5 GB RAM afterwards).
     static var localIdleMinutes: Int { d.object(forKey: "localIdleMinutes") as? Int ?? 10 }
     static var lastCaptureURL: URL { supportDir.appendingPathComponent("last-capture.png") }

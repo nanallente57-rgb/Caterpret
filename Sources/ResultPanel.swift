@@ -9,7 +9,7 @@ final class ResultPanel: GlassPanel {
     var onRetry: (() -> Void)? { didSet { model.onRetry = onRetry } }
     /// 換辨識方式，再辨識同一張；nil＝打開設定
     var onPickEngine: ((Engine?) -> Void)? { didSet { model.onPickEngine = onPickEngine } }
-    /// 換成手寫或印刷，再辨識同一張
+    /// 把這一張當成手寫或印刷，再辨識一次
     var onPickHand: ((Bool) -> Void)? { didSet { model.onPickHand = onPickHand } }
 
     init(converter: MathConverter) {
@@ -20,8 +20,8 @@ final class ResultPanel: GlassPanel {
         }
     }
 
-    func showCapture(_ png: URL) {
-        model.start(capture: png)
+    func showCapture(_ png: URL, hand: Bool = false) {
+        model.start(capture: png, hand: hand)
         showNearMouse()
     }
 
@@ -46,7 +46,7 @@ final class FormulaModel: ObservableObject {
     @Published var state = State.working
     @Published var note = ""
     @Published var look = MascotLook()
-    /// Read as handwriting? nil: there is nothing to choose, the second model is not there or another one reads
+    /// Was this screenshot read as handwriting? nil: there is nothing to choose, the second model is not there or another one reads
     @Published var hand: Bool?
     var onCopy: ((String, OutputMode) -> Void)?
     var onRetry: (() -> Void)?
@@ -59,12 +59,12 @@ final class FormulaModel: ObservableObject {
 
     init(converter: MathConverter) { self.converter = converter }
 
-    func start(capture png: URL) {
+    func start(capture png: URL, hand asHand: Bool) {
         if let (img, _) = NSImage.capture(png) { image = img }
         latex = ""
         note = ""
         look.roll()
-        hand = Settings.engine == .builtin && ModelFiles.hand.isInstalled ? Settings.handwritten : nil
+        hand = Settings.canReadHand ? asHand : nil
         state = .working
     }
 

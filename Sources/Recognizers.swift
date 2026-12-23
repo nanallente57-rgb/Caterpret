@@ -28,9 +28,11 @@ final class PaddleRecognizer: Recognizer {
     private let token = UUID().uuidString
     private let lock = NSLock()
 
-    func recognize(png: URL) async throws -> Recognition {
+    func recognize(png: URL) async throws -> Recognition { try await recognize(png: png, hand: false) }
+
+    func recognize(png: URL, hand: Bool) async throws -> Recognition {
         let t0 = Date()
-        let raw = try await request(png: png, task: Settings.handwritten ? "hand" : "formula")
+        let raw = try await request(png: png, task: hand ? "hand" : "formula")
         let latex = LaTeXCleanup.normalize(raw)
         return Recognition(latex: latex, seconds: Date().timeIntervalSince(t0), note: Engine.builtin.title)
     }

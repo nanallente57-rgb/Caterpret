@@ -237,7 +237,7 @@ struct HandSwitch: View {
         }
         .buttonStyle(.plain)
         .onHover { over = $0 }
-        .help(on ? T("當成印刷的再讀一次") : T("當成手寫的再讀一次"))
+        .help(on ? T("換回印刷，再讀一次") : T("讀錯了？用手寫再讀一次"))
         .accessibilityLabel(T("公式的樣子")).accessibilityValue(on ? T("手寫") : T("印刷"))
     }
 }
