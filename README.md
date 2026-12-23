@@ -2,11 +2,11 @@
 
 <h1 align="center">Picral</h1>
 
-<p align="center"><b>Formula on your screen. Equation in Word.</b><br>
+<p align="center"><b>Formula on your screen. Equation in Word. Free, with no monthly limit.</b><br>
 It translates what you see and captions what you hear, too. And you never read alone: Claude, GPT and Gemini keep you company.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download for Mac</b></a> · macOS 26 or later · Apple silicon · Free<br>
+  <a href="../../releases/latest"><b>Download for Mac</b></a> · Free · No account · macOS 26 or later · Apple silicon<br>
   <sub>The first time you open it, it also downloads its 800 MB model.</sub>
 </p>
 
@@ -20,9 +20,12 @@ It translates what you see and captions what you hear, too. And you never read a
 
 ## Why Picral
 
+I once downloaded a formula reader that gave me 3 free formulas a month. I needed a few more than that, and far too few to pay for a subscription. So there is Picral.
+
+- **Free, with no limit.** Read 3 formulas or 300. There is no subscription, no quota and no account.
 - **No more retyping.** Frame a formula. It is read in 0.3 seconds, and you paste it into Word as an equation you can edit.
 - **Read and listen in another language.** Frame a paragraph to translate it. Lectures, videos and calls get subtitles in two languages while you listen.
-- **Offline, free, no account.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, there is no monthly limit, and the source is open.
+- **Works offline.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, and the source is open.
 - **Good company.** Claude, GPT the dragon and Gemini the cat look over the edge of the captions, drink tea, peek and doze off. They never cover a word.
 
 <p align="center"><img src="docs/images/ai-chan.gif" width="820" alt="Claude, GPT and Gemini take turns coming up slowly from behind the caption bar with bubble tea, hands over the face, a cup of tea and light sticks, then hide again"></p>
@@ -100,7 +103,7 @@ The cat is Picral's icon: a capture frame for the ears and the face, and the × 
 ## Your papers stay on your Mac
 
 - Formulas are read by a model that runs on your Mac. Translation and speech recognition are the ones built into macOS.
-- Nothing is uploaded, unless you choose a cloud model (Claude, OpenAI or Gemini) and enter your own API key. Cloud models have not been tested yet.
+- Nothing is uploaded, unless you choose a cloud model (Claude, OpenAI or Gemini) and enter your own API key. That company then charges you for it. Cloud models have not been tested yet.
 - It needs one permission, **Screen & System Audio Recording**, to take the screenshots and to hear what it captions. The microphone is only needed if you want to caption that.
 - The only thing Picral downloads is the model, from Hugging Face or its copy on ModelScope. The file is checked before it is used.
 - The model opens when you need it and closes itself after 10 minutes without use.

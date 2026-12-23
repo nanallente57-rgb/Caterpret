@@ -151,7 +151,7 @@ def social(name="Picral"):
     bg = lamellae((2560, 1280)); ic = Image.open(W / "icon.png").convert("RGBA"); d = ImageDraw.Draw(bg)
     big = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 190); big.set_variation_by_name("Bold"); d.text((170, 590), name, font=big, fill=INK, anchor="ls")
     mid = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 66); mid.set_variation_by_name("Medium"); d.multiline_text((178, 680), "Formula on your screen.\nEquation in Word.", font=mid, fill=INK, spacing=20)
-    sm = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 42); d.text((180, 1110), "Mac · offline · free and open source", font=sm, fill=INK, anchor="ls")
+    sm = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", 42); d.text((180, 1110), "Free, no monthly limit · offline · for Mac", font=sm, fill=INK, anchor="ls")
     i = ic.resize((300, 300), Image.LANCZOS); bg.paste(i, (144, 110), i)
     w = rounded(Image.open(W / "en/win/formula.png").convert("RGB"), 32); w = w.resize((1150, round(1150 * w.height / w.width)), Image.LANCZOS); drop(bg, w, (1280, (1280 - w.height) // 2), 50, 30, 120); flat(bg, OUT / "social-preview.png", 1280)
 
