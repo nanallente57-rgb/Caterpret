@@ -2,11 +2,11 @@
 
 <h1 align="center">Picral</h1>
 
-<p align="center"><b>Formula on your screen. Equation in Word. Free, with no monthly limit.</b><br>
+<p align="center"><b>Formula on your screen. Equation in Word.</b><br>
 It translates what you see and captions what you hear, too. And you never read alone: Claude, GPT and Gemini keep you company.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download for Mac</b></a> · Free · No account · macOS 26 or later · Apple silicon<br>
+  <a href="../../releases/latest"><b>Download for Mac</b></a> · Free · macOS 26 or later · Apple silicon<br>
   <sub>The first time you open it, it also downloads its 800 MB model.</sub>
 </p>
 
@@ -20,12 +20,9 @@ It translates what you see and captions what you hear, too. And you never read a
 
 ## Why Picral
 
-I once downloaded a formula reader that gave me 3 free formulas a month. I needed a few more than that, and far too few to pay for a subscription. So there is Picral.
-
-- **Free, with no limit.** Read 3 formulas or 300. There is no subscription, no quota and no account.
-- **No more retyping.** Frame a formula. It is read in 0.3 seconds, and you paste it into Word as an equation you can edit.
+- **No more retyping.** Frame a formula. It is read in 0.3 seconds, and you paste it into Word as an equation you can edit. How many is that this month? No need to count.
 - **Read and listen in another language.** Frame a paragraph to translate it. Lectures, videos and calls get subtitles in two languages while you listen.
-- **Works offline.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, and the source is open.
+- **Offline, free, no account.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, and the source is open.
 - **Good company.** Claude, GPT the dragon and Gemini the cat look over the edge of the captions, drink tea, peek and doze off. They never cover a word.
 
 <p align="center"><img src="docs/images/ai-chan.gif" width="820" alt="Claude, GPT and Gemini take turns coming up slowly from behind the caption bar with bubble tea, hands over the face, a cup of tea and light sticks, then hide again"></p>
@@ -39,6 +36,7 @@ A PDF gives you a formula as a picture, or as scrambled text. In Word you build 
 - **Take it from anywhere.** PDFs, slides, web pages, a paused video. If you can see it, you can frame it.
 - **Paste a real equation.** Not an image: click into it in Word and change a symbol.
 - **Or take the LaTeX.** One click switches between Word and LaTeX, and you can correct the LaTeX before you copy.
+- **Fine for two formulas a month, too.** That is no reason to pay for a subscription. And in the week before a deadline, there is nothing to ration.
 
 ![Nine formulas as Picral read them: Schrödinger, a rotation matrix, Navier–Stokes, Butler–Volmer, attention and others](docs/images/gallery.png)
 
