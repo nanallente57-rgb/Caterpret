@@ -30,7 +30,7 @@ final class PaddleRecognizer: Recognizer {
 
     func recognize(png: URL) async throws -> Recognition {
         let t0 = Date()
-        let raw = try await request(png: png, task: "formula")
+        let raw = try await request(png: png, task: Settings.handwritten ? "hand" : "formula")
         let latex = LaTeXCleanup.normalize(raw)
         return Recognition(latex: latex, seconds: Date().timeIntervalSince(t0), note: Engine.builtin.title)
     }
@@ -86,10 +86,10 @@ final class PaddleRecognizer: Recognizer {
         let python = Settings.localPython
         guard FileManager.default.isExecutableFile(atPath: python) else { throw SnipError.config(T("App 裡少了必要的檔案，請重新下載安裝。")) }
         guard let script = Bundle.main.url(forResource: "ocr_server", withExtension: "py") else { throw SnipError.config(T("App 裡少了必要的檔案，請重新下載安裝。")) }
-        guard ModelStore.isInstalled else { throw SnipError.config(T("還沒有下載模型。打開主視窗的「公式辨識」，按「下載」。")) }
+        guard ModelFiles.main.isInstalled else { throw SnipError.config(T("還沒有下載模型。打開主視窗的「公式辨識」，按「下載」。")) }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: python)
-        p.arguments = ["-I", "-B", script.path, "--model", Settings.localModel, "--idle-minutes", String(Settings.localIdleMinutes)]
+        p.arguments = ["-I", "-B", script.path, "--model", Settings.localModel, "--hand", Settings.handModel, "--idle-minutes", String(Settings.localIdleMinutes)]
         var env = ProcessInfo.processInfo.environment
         env["CATERPRET_TOKEN"] = token
         env["CATERPRET_PARENT_PID"] = String(getpid())   // helper exits if this app dies

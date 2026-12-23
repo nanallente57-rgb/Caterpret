@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.onCopy = { [weak self] tex, mode in self?.copy(tex, as: mode) }
         panel.onRetry = { [weak self] in self?.recognizeAgain() }
         panel.onPickEngine = { [weak self] e in self?.pick(e) }
+        panel.onPickHand = { [weak self] in self?.pick(hand: $0) }
         translatePanel = TranslatePanel()
         translatePanel.model.onPickEngine = { [weak self] e in if let e { self?.model.engine = e } else { self?.showSettings(.recognition) } }
 
@@ -117,6 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let b = statusItem.button else { return }
         model.refresh()
         ModelStore.shared.refresh()
+        ModelStore.hand.refresh()
         // After the button's own mouse-down handling, or it would switch the highlight off again.
         DispatchQueue.main.async { self.statusPanel.toggle(under: b) }
     }
@@ -233,7 +235,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: flows
 
     /// Formulas are set to be read by the app's own model, and it has not been downloaded yet
-    private var modelMissing: Bool { Settings.engine == .builtin && !ModelStore.isInstalled }
+    private var modelMissing: Bool { Settings.engine == .builtin && !ModelFiles.main.isInstalled }
     /// The formula page has the download button at the top
     private func showModelDownload() {
         model.tool = .formula
@@ -286,6 +288,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let e else { return showSettings(.recognition) }
         model.engine = e
         if !e.ready { return showSettings(.recognition) }
+        recognizeAgain()
+    }
+
+    /// 公式視窗的「印刷｜手寫」
+    private func pick(hand: Bool) {
+        Settings.handwritten = hand
         recognizeAgain()
     }
 

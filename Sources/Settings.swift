@@ -15,7 +15,7 @@ enum Engine: String, CaseIterable {
     /// 可以用了：內建的下載過，其他的選好了模型；雲端還要有金鑰
     var ready: Bool {
         switch self {
-        case .builtin: ModelStore.isInstalled
+        case .builtin: ModelFiles.main.isInstalled
         case .local: !LocalService.current.model.isEmpty
         case .cloud: CloudService.current.key != nil && !CloudService.current.model.isEmpty
         }
@@ -94,7 +94,15 @@ enum Settings {
         env["CATERPRET_PYTHON"] ?? Bundle.main.resourceURL!.appendingPathComponent("python/bin/CaterpretEngine").path
     }
     static var localModel: String {
-        env["CATERPRET_MODEL_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelStore.name)").path
+        env["CATERPRET_MODEL_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelFiles.main.name)").path
+    }
+    static var handModel: String {
+        env["CATERPRET_HAND_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelFiles.hand.name)").path
+    }
+    /// 印刷 or 手寫, as it was left in the formula window. Without the second model everything is read as print
+    static var handwritten: Bool {
+        get { (env["CATERPRET_HAND"].map { $0 == "1" } ?? d.bool(forKey: "handwritten")) && ModelFiles.hand.isInstalled }
+        set { d.set(newValue, forKey: "handwritten") }
     }
     /// Minutes the local model stays loaded after the last snip (frees ~1.5 GB RAM afterwards).
     static var localIdleMinutes: Int { d.object(forKey: "localIdleMinutes") as? Int ?? 10 }

@@ -94,6 +94,7 @@ private struct ToolPage: View {
     @ObservedObject private var live = CaptionPrefs.shared
     @ObservedObject private var languages = TranslatePrefs.shared
     @ObservedObject private var formulas = ModelStore.shared
+    @ObservedObject private var hand = ModelStore.hand
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -178,7 +179,7 @@ private struct ToolPage: View {
     // MARK: options
 
     @ViewBuilder private var formula: some View {
-        if model.engine == .builtin, formulas.state != .installed || formulas.justInstalled { Section { ModelBox() } }
+        if model.engine == .builtin, ModelBox.hasNews(formulas, hand) { Section { ModelBox() } }
         Section {
             Picker(T("自動複製"), selection: $model.output) { ForEach(OutputMode.allCases, id: \.self) { Text($0.title).tag($0) } }
                 .pickerStyle(.segmented)

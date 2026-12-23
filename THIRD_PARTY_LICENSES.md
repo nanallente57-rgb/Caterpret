@@ -8,6 +8,7 @@ Caterpret's own code and icons are under the MIT License. It includes or downloa
 | Four pictures of Claude at the caption bar, from claude-musume by Ancean | MIT | https://github.com/Ancean/claude-musume |
 | Temml | MIT | https://temml.org |
 | PaddleOCR-VL-1.6 by PaddlePaddle, 5-bit version by mlx-community. The settings files are in the app, the weights are downloaded | Apache-2.0 | https://huggingface.co/mlx-community/PaddleOCR-VL-1.6-5bit |
+| screen2tex-student-104m by Wei Zhuo (Nanyang Technological University), reads handwritten formulas. Its word list is in the app, the weights are only downloaded if you want them | CC BY-NC-SA 4.0, **non-commercial only** | https://huggingface.co/wei2hu0/screen2tex-student-104m |
 | Python 3.14 | PSF-2.0 | https://docs.python.org/3/license.html |
 | OpenSSL 3 | Apache-2.0 | https://www.openssl.org |
 

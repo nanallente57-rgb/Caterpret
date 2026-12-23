@@ -22,8 +22,8 @@ wait $P1; wait $P2
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$RES"
 cp "$TMP/Caterpret" "$APP/Contents/MacOS/"; cp Resources/Info.plist "$APP/Contents/"
 /usr/bin/python3 -B l10n/build.py "$TMP/hans" "$RES"
-cp Resources/temml.min.js Resources/temml-LICENSE.txt Resources/AppIcon.icns Resources/StatusIcon*.png THIRD_PARTY_LICENSES.md engine/ocr_server.py "$RES/"
-cp -R Resources/model "$RES/model"; cp -R Resources/mascots "$RES/mascots"; ditto "$OUT/python" "$RES/python"
+cp Resources/temml.min.js Resources/temml-LICENSE.txt Resources/AppIcon.icns Resources/StatusIcon*.png THIRD_PARTY_LICENSES.md engine/ocr_server.py engine/hand.py "$RES/"
+cp -R Resources/model "$RES/model"; cp -R Resources/hand "$RES/hand"; cp -R Resources/mascots "$RES/mascots"; ditto "$OUT/python" "$RES/python"
 find "$APP" -name .DS_Store -delete; xattr -cr "$APP"
 LEAK=$(grep -rlaE "$HOME|/Users/$(id -un)" "$APP" | head -5 || true)       # nobody's home folder belongs in there
 [[ -z $LEAK ]] || { echo "Stopped, these files contain a personal path:"; echo "$LEAK"; exit 1; }

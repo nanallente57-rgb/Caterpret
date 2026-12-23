@@ -9,6 +9,8 @@ final class ResultPanel: GlassPanel {
     var onRetry: (() -> Void)? { didSet { model.onRetry = onRetry } }
     /// 換辨識方式，再辨識同一張；nil＝打開設定
     var onPickEngine: ((Engine?) -> Void)? { didSet { model.onPickEngine = onPickEngine } }
+    /// 換成手寫或印刷，再辨識同一張
+    var onPickHand: ((Bool) -> Void)? { didSet { model.onPickHand = onPickHand } }
 
     init(converter: MathConverter) {
         let m = FormulaModel(converter: converter)
@@ -44,9 +46,12 @@ final class FormulaModel: ObservableObject {
     @Published var state = State.working
     @Published var note = ""
     @Published var look = MascotLook()
+    /// Read as handwriting? nil: there is nothing to choose, the second model is not there or another one reads
+    @Published var hand: Bool?
     var onCopy: ((String, OutputMode) -> Void)?
     var onRetry: (() -> Void)?
     var onPickEngine: ((Engine?) -> Void)?
+    var onPickHand: ((Bool) -> Void)?
     private let converter: MathConverter
     /// What the model read, and what became of it on screen (繁 or 简)
     private var read = "", shown = ""
@@ -59,6 +64,7 @@ final class FormulaModel: ObservableObject {
         latex = ""
         note = ""
         look.roll()
+        hand = Settings.engine == .builtin && ModelFiles.hand.isInstalled ? Settings.handwritten : nil
         state = .working
     }
 
@@ -107,6 +113,8 @@ private struct FormulaView: View {
             }
             VStack(spacing: 12) {
                 Card(title: T("截圖")) {
+                    if let hand = model.hand { HandSwitch(on: hand) { model.onPickHand?($0) }.disabled(model.state == .working) }
+                } content: {
                     CaptureThumb(image: model.image, height: 96)
                 }
                 .padding(.trailing, who == nil ? 0 : 122)      // room for her

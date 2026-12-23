@@ -38,6 +38,7 @@
 - **哪里的公式都行。** PDF、幻灯片、网页、暂停的视频，看得到就框得到。
 - **粘贴的是真的公式。** 不是图片。在 Word 里点进去，哪个符号要改就改哪个。
 - **也可以拿 LaTeX。** Word 和 LaTeX 一键切换，复制前还能先修改。
+- **手写的可以加强。** 常读手写公式的话，多下载一个专门的模型，读完点一下“手写”，就会用它重读。
 - **赶论文也不必省着用。** 一个月十条的额度，认真写起来几天就用完；为了多出来的那几条去订阅，又划不来。
 
 ![Caterpret 读出来的九条公式：薛定谔方程、旋转矩阵、Navier–Stokes、Butler–Volmer、Attention 等](docs/images/gallery.png)
@@ -83,7 +84,7 @@
 
 能不能变成 Word 公式，是用 Word 自己的转换功能测的。[题目](docs/tools/formulas.json)、[结果](docs/tools/results.json)和[测试程序](docs/tools/bench.py)都放在这里。
 
-这些都是清楚的印刷体公式。手写的难很多，之前测 15 条只读对 6 条。
+这些都是印刷体公式。手写的也能读，下载手写模型还可以加强：从公开题库 [UniMER-Test](https://huggingface.co/datasets/wanderkid/UniMER_Dataset) 随机抽 500 条手写公式，全对的从 332 条变成 381 条，另外 71 条只差一个符号、大小写或标点。
 
 **文字：** 20 段，2523 个字，全部读对。里面有期刊那种会断字的窄栏、深色幻灯片、很小的字，也有刻意弄歪、弄糊、加了噪点的扫描件，语言是英文、德文、法文、日文和中文。一段大约 0.5 秒。[题目](docs/tools/texts.json)、[结果](docs/tools/results_text.json)和[测试程序](docs/tools/bench_text.py)也在这里。
 
@@ -122,7 +123,7 @@ AI 娘是同好给各家 AI 画的拟人形象。在 Caterpret 里，她们会�
 - 公式由跑在你 Mac 上的模型识别，翻译和语音识别用 macOS 自带的。
 - 什么都不会上传。只有你自己选了云端模型（Claude、OpenAI 或 Gemini）、填了自己的 API 密钥，截图才会发出去，费用也由那家公司跟你算。云端模型还没有实际测过。
 - 只需要一个权限：“录屏与系统录音”，用来截图，也用来听要加字幕的声音。要给麦克风收到的声音加字幕，才会用到麦克风。
-- Caterpret 只会下载模型这一个文件，来源是 Hugging Face，或 ModelScope 上的同一份。文件检查过才会使用。
+- Caterpret 只会下载模型。主要的那个来自 Hugging Face，或 ModelScope 上的同一份；手写的来自 Hugging Face。文件检查过才会使用。
 - 模型用到才会打开，10 分钟没用就自己关掉，不会一直占着内存。
 
 ## 记三组快捷键就好
@@ -145,7 +146,7 @@ Caterpret 平常待在菜单栏。界面有繁体中文、简体中文和 Englis
 
 1. 从 [Releases](../../releases/latest) 下载 `Caterpret.zip`（约 130 MB），解压后把 Caterpret 拖到“应用程序”。
 2. 打开它。第一次会被 macOS 拦下，因为这个 App 没有经过苹果公证。到“系统设置 › 隐私与安全性”点“仍要打开”。[苹果的说明在这里。](https://support.apple.com/zh-cn/102445)
-3. 在打开的窗口点“下载”，把模型下载下来。800 MB，只要一次，中途可以暂停，之后再继续。
+3. 在打开的窗口点“下载”，把模型下载下来。800 MB，只要一次，中途可以暂停，之后再继续。常读手写公式的话，先勾选“也要读手写公式”（多 170 MB），之后到设置里再加也行。
 4. 第一次框选时，macOS 会问能不能录制屏幕。到“系统设置 › 隐私与安全性 › 录屏与系统录音”打开 Caterpret，再重开一次 Caterpret。
 
 <p align="center"><img src="docs/images/zh-CN/download.png" width="640" alt="Caterpret 的窗口，正在下载模型，旁边有暂停按钮"></p>
@@ -157,7 +158,7 @@ Caterpret 平常待在菜单栏。界面有繁体中文、简体中文和 Englis
 ## 什么时候该用别的
 
 - **你用 Windows 或 Linux：** [OpenMathpix](https://github.com/JhuoW/OpenMathpix) 免费、可以离线，也能复制成 Word 公式。
-- **你要转整份 PDF，或常常要读手写：** 这是 [Mathpix](https://mathpix.com/pricing/snip) 的强项。免费版每个月可以用 10 张图和 10 页 PDF。
+- **你要转整份 PDF：** 这是 [Mathpix](https://mathpix.com/pricing/snip) 的强项。免费版每个月可以用 10 张图和 10 页 PDF。
 
 <sub>2026 年 12 月查的。</sub>
 
@@ -200,6 +201,6 @@ zsh build.sh --install
 
 **AI 娘的图不是 MIT。** 这些是 ApprenTice、lmy414、“Claude大小姐的日记本”、CatVinci Studio、wangshenze、P1antera 等人按 ZipZipPipe（胖次狐）的设计做的同人图，几乎都采用 CC BY-NC-SA 4.0（[每张图是谁画的](Resources/mascots/NOTICE.md)）：可以分享，但要标明作者、用同样的许可证，而且不能商用。要做商用版本，请先把这些图删掉，App 没有它们也能正常使用。
 
-公式排版用 [Temml](https://temml.org)（MIT）；识别用 [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL)（Apache 2.0），由 [mlx-vlm](https://github.com/Blaizzy/mlx-vlm)（MIT）运行。[App 里其他的开源软件](THIRD_PARTY_LICENSES.md)。
+公式排版用 [Temml](https://temml.org)（MIT）；识别用 [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL)（Apache 2.0），由 [mlx-vlm](https://github.com/Blaizzy/mlx-vlm)（MIT）运行。手写模型是 Wei Zhuo 做的 [screen2tex](https://huggingface.co/wei2hu0/screen2tex-student-104m)，采用 CC BY-NC-SA 4.0，不能商用；没下载就不会用到。[App 里其他的开源软件](THIRD_PARTY_LICENSES.md)。
 
 Word 是 Microsoft 的商标。Caterpret 和 Microsoft、Anthropic、OpenAI、Google，以及这里提到的其他公司都没有关系。

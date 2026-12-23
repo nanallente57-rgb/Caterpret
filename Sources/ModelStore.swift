@@ -2,23 +2,62 @@ import AppKit
 import CryptoKit
 import Foundation
 
-/// The formula model (PaddleOCR-VL-1.6, 5-bit). What runs it is inside the app; its weights, one file of 800 MB, are
-/// downloaded with one click. The download can be paused, goes on where it stopped (also after quitting), and is only
-/// used when its SHA-256 is right. The folder is not named after an app: Pearlite can use the same copy.
+/// The files of a model, and where they come from. The folders are not named after an app: Pearlite can use the same copy.
+struct ModelFiles: Sendable {
+    struct Weights: Sendable { let name: String, bytes: Int64, sha256: String }
+    let name: String
+    /// The large ones, downloaded with one click
+    let weights: [Weights]
+    /// The folder in the app with the small files that belong to them
+    let small: String
+    let needs: [String]
+    /// The same files in several places: Hugging Face, and ModelScope for where Hugging Face cannot be reached
+    let places: [String]
+
+    /// Formulas and text: PaddleOCR-VL-1.6, 5-bit
+    static let main = ModelFiles(name: "PaddleOCR-VL-1.6-5bit",
+        weights: [Weights(name: "model.safetensors", bytes: 799_888_709, sha256: "e19e04a560fca10ccdd47efcb7ff42732dc195f3889d21bd335fa1564e26e553")],
+        small: "model", needs: ["config.json", "tokenizer.json"],
+        places: ["https://huggingface.co/mlx-community/PaddleOCR-VL-1.6-5bit/resolve/d3fd9cb05f2ae735f556aa94d677da2248e44673",
+                 "https://www.modelscope.cn/models/mlx-community/PaddleOCR-VL-1.6-5bit/resolve/master"])
+    /// Handwritten formulas, only for those who want it: screen2tex-student-104m
+    static let hand = ModelFiles(name: "screen2tex-student-104m",
+        weights: [Weights(name: "encoder.int8.onnx", bytes: 117_564_211, sha256: "171d2c05206d54c70c47294932f1c15b8adfaa053d176f4f2701a43e1805dfe2"),
+                  Weights(name: "decoder.int8.onnx", bytes: 52_338_947, sha256: "e78df474d9f632a7981112701a2eabd8ccc44a901f7dfd153bdfe049d5a55732")],
+        small: "hand", needs: ["vocab.json"],
+        places: ["https://huggingface.co/wei2hu0/screen2tex-student-104m/resolve/3319cbf24023f005d076999c6cc39e9e6ab71a3a"])
+
+    var bytes: Int64 { weights.reduce(0) { $0 + $1.bytes } }
+    var megabytes: String { ModelStore.megabytes(bytes) }
+    private var isMain: Bool { small == "model" }
+    func sources(_ w: Weights) -> [URL] {
+        if let u = ProcessInfo.processInfo.environment[isMain ? "CATERPRET_MODEL_URL" : "CATERPRET_HAND_URL"] { return [URL(string: isMain ? u : u + "/" + w.name)].compactMap { $0 } }
+        let all = places.compactMap { URL(string: "\($0)/\(w.name)") }
+        return Locale.current.region?.identifier == "CN" ? all.reversed() : all
+    }
+
+    var folder: URL { isMain ? URL(fileURLWithPath: Settings.localModel) : URL(fileURLWithPath: Settings.handModel) }
+    var staging: URL { folder.deletingLastPathComponent().appendingPathComponent(".\(name).download") }
+    func part(_ w: Weights) -> URL { staging.appendingPathComponent(w.name + ".part") }
+    static func size(_ u: URL) -> Int64 {
+        ((try? FileManager.default.attributesOfItem(atPath: u.path))?[.size] as? NSNumber)?.int64Value ?? 0
+    }
+    var received: Int64 { weights.reduce(0) { $0 + min(Self.size(part($1)), $1.bytes) } }
+    /// Complete on disk (the content was checked when it was downloaded)
+    var isInstalled: Bool {
+        weights.allSatisfy { Self.size(folder.appendingPathComponent($0.name)) == $0.bytes }
+            && needs.allSatisfy { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) }
+    }
+}
+
+/// Downloads a model. What runs it is inside the app; its weights are downloaded with one click. The download can be
+/// paused, goes on where it stopped (also after quitting), and is only used when its SHA-256 is right.
 @MainActor
 final class ModelStore: ObservableObject {
-    static let shared = ModelStore()
-
-    nonisolated static let name = "PaddleOCR-VL-1.6-5bit", weights = "model.safetensors"
-    nonisolated static let bytes: Int64 = 799_888_709
-    nonisolated static let sha256 = "e19e04a560fca10ccdd47efcb7ff42732dc195f3889d21bd335fa1564e26e553"
-    /// The same file in two places: Hugging Face, and ModelScope for where Hugging Face cannot be reached.
-    nonisolated static let sources: [URL] = {
-        if let u = ProcessInfo.processInfo.environment["CATERPRET_MODEL_URL"].flatMap(URL.init) { return [u] }
-        let all = ["https://huggingface.co/mlx-community/\(name)/resolve/d3fd9cb05f2ae735f556aa94d677da2248e44673/\(weights)",
-                   "https://www.modelscope.cn/models/mlx-community/\(name)/resolve/master/\(weights)"].compactMap(URL.init)
-        return Locale.current.region?.identifier == "CN" ? all.reversed() : all
-    }()
+    static let shared = ModelStore(.main), hand = ModelStore(.hand)
+    nonisolated let files: ModelFiles
+    /// Ticked at the first download: the one for handwriting comes right after it
+    nonisolated static let handKey = "wantsHand"
 
     enum State: Equatable { case missing, paused, downloading, checking, installed, failed(String) }
     @Published private(set) var state = State.missing
@@ -27,28 +66,18 @@ final class ModelStore: ObservableObject {
     @Published private(set) var speed = 0.0
     /// Downloaded since the app was opened: say so once
     @Published private(set) var justInstalled = false
-    var fraction: Double { min(1, Double(received) / Double(Self.bytes)) }
-
-    nonisolated static var folder: URL { URL(fileURLWithPath: Settings.localModel) }
-    nonisolated private static var staging: URL { folder.deletingLastPathComponent().appendingPathComponent(".\(name).download") }
-    nonisolated private static var part: URL { staging.appendingPathComponent(weights + ".part") }
-    nonisolated private static func size(_ u: URL) -> Int64 {
-        ((try? FileManager.default.attributesOfItem(atPath: u.path))?[.size] as? NSNumber)?.int64Value ?? 0
-    }
-    /// Complete on disk (the content was checked when it was downloaded)
-    nonisolated static var isInstalled: Bool {
-        size(folder.appendingPathComponent(weights)) == bytes
-            && ["config.json", "tokenizer.json"].allSatisfy { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) }
-    }
+    /// On its way, or stopped on the way
+    var isBusy: Bool { state != .missing && state != .installed }
+    var fraction: Double { min(1, Double(received) / Double(files.bytes)) }
 
     private var task: Task<Void, Never>?
-    private init() { refresh() }
+    private init(_ f: ModelFiles) { files = f; refresh() }
 
     /// Look at the disk again (not while downloading)
     func refresh() {
         guard task == nil else { return }
-        let done = Self.isInstalled
-        received = done ? Self.bytes : min(Self.size(Self.part), Self.bytes)
+        let done = files.isInstalled
+        received = done ? files.bytes : files.received
         let now: State = done ? .installed : received > 0 ? .paused : .missing
         if case .failed = state, now != .installed { return }
         if state != now { state = now }
@@ -65,15 +94,16 @@ final class ModelStore: ObservableObject {
             do {
                 try await fetch()
                 state = .checking
-                try await Self.install()
-                Diag.log("model installed")
+                try await Self.install(files)
+                Diag.log("\(files.name) installed")
                 (state, justInstalled) = (.installed, true)
+                if self === Self.shared, UserDefaults.standard.bool(forKey: Self.handKey) { Self.hand.refresh(); Self.hand.download() }
             } catch is CancellationError {
-                received = Self.size(Self.part)
+                received = files.received
                 state = received > 0 ? .paused : .missing
             } catch {
                 Diag.log("model download failed: \(error.localizedDescription)")
-                received = Self.size(Self.part)
+                received = files.received
                 state = .failed(error.localizedDescription)
             }
             ProcessInfo.processInfo.endActivity(awake)
@@ -86,7 +116,7 @@ final class ModelStore: ObservableObject {
     /// Throw away what has been downloaded so far
     func discard() {
         guard task == nil else { return }
-        try? FileManager.default.removeItem(at: Self.staging)
+        try? FileManager.default.removeItem(at: files.staging)
         state = .missing
         refresh()
     }
@@ -94,34 +124,38 @@ final class ModelStore: ObservableObject {
     func remove() {
         guard task == nil else { return }
         PaddleRecognizer.shared.stop()
-        try? FileManager.default.trashItem(at: Self.folder, resultingItemURL: nil)
+        try? FileManager.default.trashItem(at: files.folder, resultingItemURL: nil)
         justInstalled = false
         refresh()
     }
 
     // MARK: download
 
-    /// Until the file is complete. After an interruption: the other source, a short wait, and on from the same place.
+    /// Until the files are complete. After an interruption: the other source, a short wait, and on from the same place.
     private func fetch() async throws {
-        let fm = FileManager.default
-        try fm.createDirectory(at: Self.staging, withIntermediateDirectories: true)
-        if !fm.fileExists(atPath: Self.part.path) { fm.createFile(atPath: Self.part.path, contents: nil) }
+        try FileManager.default.createDirectory(at: files.staging, withIntermediateDirectories: true)
+        for w in files.weights { try await fetch(w) }
+    }
+
+    private func fetch(_ w: ModelFiles.Weights) async throws {
+        let fm = FileManager.default, part = files.part(w), sources = files.sources(w), before = files.received - min(ModelFiles.size(part), w.bytes)
+        if !fm.fileExists(atPath: part.path) { fm.createFile(atPath: part.path, contents: nil) }
         var failures = 0, source = 0
         while true {
             try Task.checkCancellation()
-            let have = Self.size(Self.part)
-            received = have
-            if have == Self.bytes { return }
-            if have > Self.bytes { try fm.removeItem(at: Self.part); fm.createFile(atPath: Self.part.path, contents: nil); continue }
-            let need = Self.bytes - have + 200_000_000
-            if let v = try? Self.staging.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey]),
+            let have = ModelFiles.size(part)
+            received = before + have
+            if have == w.bytes { return }
+            if have > w.bytes { try fm.removeItem(at: part); fm.createFile(atPath: part.path, contents: nil); continue }
+            let need = files.bytes - received + 200_000_000
+            if let v = try? files.staging.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey]),
                max(v.volumeAvailableCapacityForImportantUsage ?? 0, Int64(v.volumeAvailableCapacity ?? .max)) < need {
                 throw SnipError.config(T("空間不夠，請先空出 \(Self.megabytes(need))。"))
             }
             var marks: [(Date, Int64)] = []                 // from the first data on: connecting can take a while
             do {
-                for try await n in Transfer.run(Self.sources[source % Self.sources.count], to: Self.part, from: have, total: Self.bytes) {
-                    received = n
+                for try await n in Transfer.run(sources[source % sources.count], to: part, from: have, total: w.bytes) {
+                    received = before + n
                     marks.append((Date(), n))
                     while marks.count > 2, marks[1].0.timeIntervalSinceNow < -8 { marks.removeFirst() }
                     let dt = marks.last!.0.timeIntervalSince(marks[0].0)
@@ -130,10 +164,10 @@ final class ModelStore: ObservableObject {
                 try Task.checkCancellation()
             } catch {
                 if Task.isCancelled || error is CancellationError { throw CancellationError() }
-                if (error as? CocoaError)?.code == .fileWriteOutOfSpace { throw SnipError.config(T("空間不夠，請先空出 \(Self.megabytes(Self.bytes - Self.size(Self.part)))。")) }
-                Diag.log("model download interrupted at \(Self.size(Self.part)): \(error.localizedDescription)")
+                if (error as? CocoaError)?.code == .fileWriteOutOfSpace { throw SnipError.config(T("空間不夠，請先空出 \(Self.megabytes(files.bytes - files.received))。")) }
+                Diag.log("\(files.name) download interrupted at \(ModelFiles.size(part)): \(error.localizedDescription)")
                 speed = 0
-                failures = Self.size(Self.part) - have > 1_000_000 ? 1 : failures + 1
+                failures = ModelFiles.size(part) - have > 1_000_000 ? 1 : failures + 1
                 source += 1
                 if failures > 4 { throw SnipError.config(T("連不到下載的伺服器。請檢查網路，再按「繼續」；已經下載的部分會留著。")) }
                 try await Task.sleep(for: .seconds(failures))
@@ -141,21 +175,21 @@ final class ModelStore: ObservableObject {
         }
     }
 
-    /// Check the file, add the small files that come with the app, and put the folder in place in one move.
-    nonisolated private static func install() async throws {
+    /// Check the files, add the small files that come with the app, and put the folder in place in one move.
+    nonisolated private static func install(_ files: ModelFiles) async throws {
         try await Task.detached(priority: .userInitiated) {
-            let fm = FileManager.default
-            guard try hash(part) == sha256 else {
+            let fm = FileManager.default, staging = files.staging, folder = files.folder
+            for w in files.weights where try hash(files.part(w)) != w.sha256 {
                 try? fm.removeItem(at: staging)
                 throw SnipError.config(T("下載的檔案有損壞，已經刪掉了。請再下載一次。"))
             }
-            guard let small = Bundle.main.url(forResource: "model", withExtension: nil) else { throw SnipError.config(T("App 裡少了必要的檔案，請重新下載安裝。")) }
+            guard let small = Bundle.main.url(forResource: files.small, withExtension: nil) else { throw SnipError.config(T("App 裡少了必要的檔案，請重新下載安裝。")) }
             for f in try fm.contentsOfDirectory(at: small, includingPropertiesForKeys: nil) {
                 let to = staging.appendingPathComponent(f.lastPathComponent)
                 try? fm.removeItem(at: to)
                 try fm.copyItem(at: f, to: to)
             }
-            try fm.moveItem(at: part, to: staging.appendingPathComponent(weights))
+            for w in files.weights { try fm.moveItem(at: files.part(w), to: staging.appendingPathComponent(w.name)) }
             if fm.fileExists(atPath: folder.path) { try fm.trashItem(at: folder, resultingItemURL: nil) }      // an incomplete one
             try fm.moveItem(at: staging, to: folder)
         }.value
@@ -174,9 +208,9 @@ final class ModelStore: ObservableObject {
     nonisolated static func megabytes(_ n: Int64) -> String { "\(Int((Double(n) / 1e6).rounded())) MB" }
     /// 「312 MB，共 800 MB · 約 2 分鐘」
     var progressText: String {
-        let done = T("\(Self.megabytes(received))，共 \(Self.megabytes(Self.bytes))")
+        let done = T("\(Self.megabytes(received))，共 \(files.megabytes)")
         guard state == .downloading, speed > 1000 else { return done }
-        let left = Double(Self.bytes - received) / speed
+        let left = Double(files.bytes - received) / speed
         return done + " · " + (left < 60 ? T("不到 1 分鐘") : T("約 \(Int((left / 60).rounded(.up))) 分鐘"))
     }
 }

@@ -1,8 +1,8 @@
 """Caterpret local OCR helper.
 
 Started by Caterpret on demand, listens on 127.0.0.1 only, answers
-POST /ocr {"image": "/path/to.png", "task": "formula"|"text"} with {"latex": ...}
-(for "text" it is plain text), and exits after --idle-minutes without requests.
+POST /ocr {"image": "/path/to.png", "task": "formula"|"hand"|"text"} with {"latex": ...}
+(for "text" it is plain text; "hand" uses the model for handwriting, see hand.py), and exits after --idle-minutes without requests.
 Runs fully offline (HF_HUB_OFFLINE=1).
 Only "READY <port>" is written to stdout; everything else goes to stderr.
 """
@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--model", required=True)
+parser.add_argument("--hand")
 parser.add_argument("--idle-minutes", type=float, default=10)
 parser.add_argument("--prompt", default="Formula Recognition:")
 args = parser.parse_args()
@@ -30,6 +31,26 @@ TASK_PROMPTS = {"formula": "Formula Recognition:", "text": "OCR:"}
 TOKEN = os.environ.get("CATERPRET_TOKEN", "")
 last_used = time.time()
 busy = threading.Lock()
+hand = None
+
+
+def read_hand(image):
+    """Handwriting has a model of its own, opened when it is first asked for."""
+    global hand
+    if hand is None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, here)        # -I leaves this folder out
+        from hand import HandReader
+        hand = HandReader(args.hand)
+    return hand.read(image)
+
+
+def read(image, task):
+    if task == "hand":
+        return read_hand(image)
+    prompt = apply_chat_template(processor, config, TASK_PROMPTS.get(task, args.prompt), num_images=1)
+    out = generate(model, processor, prompt, image=[image], max_tokens=1024, temperature=0.0, verbose=False)
+    return out.text if hasattr(out, "text") else str(out)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -57,11 +78,7 @@ class Handler(BaseHTTPRequestHandler):
             req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
             with busy:
                 t = time.time()
-                task_prompt = TASK_PROMPTS.get(req.get("task"), args.prompt)
-                prompt = apply_chat_template(processor, config, task_prompt, num_images=1)
-                out = generate(model, processor, prompt, image=[req["image"]], max_tokens=1024,
-                               temperature=0.0, verbose=False)
-                text = out.text if hasattr(out, "text") else str(out)
+                text = read(req["image"], req.get("task"))
                 last_used = time.time()
             self._send(200, {"latex": text.strip(), "sec": round(time.time() - t, 3)})
         except Exception as e:  # report, keep serving

@@ -38,6 +38,7 @@ A PDF gives you a formula as a picture, or as scrambled text. In Word you build 
 - **Take it from anywhere.** PDFs, slides, web pages, a paused video. If you can see it, you can frame it.
 - **Paste a real equation.** Not an image: click into it in Word and change a symbol.
 - **Or take the LaTeX.** One click switches between Word and LaTeX, and you can correct the LaTeX before you copy.
+- **Handwriting can be improved.** If you often read handwritten formulas, download a second model made for them. After a reading, click **Handwritten** and it reads the formula again.
 - **Nothing to ration.** Ten formulas a month are gone after a few days of serious writing, and the handful beyond that is hardly worth a subscription.
 
 ![Nine formulas as Caterpret read them: Schrödinger, a rotation matrix, Navier–Stokes, Butler–Volmer, attention and others](docs/images/gallery.png)
@@ -83,7 +84,7 @@ Of the 47, 42 are identical to the original when a program compares them. The ot
 
 I checked the equations with Word's own converter. The [formulas](docs/tools/formulas.json), the [results](docs/tools/results.json) and the [test](docs/tools/bench.py) are all here.
 
-These were clean, printed formulas. Handwriting is much harder: in an earlier test, it read 6 of 15.
+These were printed formulas. It reads handwriting, too, and the model for handwriting makes it better: of 500 handwritten formulas taken at random from the public [UniMER-Test](https://huggingface.co/datasets/wanderkid/UniMER_Dataset) set, 381 instead of 332 were completely right, and another 71 were off by a single symbol, a capital letter or punctuation.
 
 **Text:** 20 paragraphs, 2,523 characters, all of them right. Among them are narrow, hyphenated columns like in a journal, dark slides, very small print, and scans that I tilted, blurred and sprinkled with noise on purpose, in English, German, French, Japanese and Chinese. A paragraph takes about 0.5 s. The [texts](docs/tools/texts.json), the [results](docs/tools/results_text.json) and the [test](docs/tools/bench_text.py) are here as well.
 
@@ -122,7 +123,7 @@ The cat is Caterpret's icon: a capture frame for the ears and the face, and the 
 - Formulas are read by a model that runs on your Mac. Translation and speech recognition are the ones built into macOS.
 - Nothing is uploaded, unless you choose a cloud model (Claude, OpenAI or Gemini) and enter your own API key. That company then charges you for it. Cloud models have not been tested yet.
 - It needs one permission, **Screen & System Audio Recording**, to take the screenshots and to hear what it captions. The microphone is only needed if you want to caption that.
-- The only thing Caterpret downloads is the model, from Hugging Face or its copy on ModelScope. The file is checked before it is used.
+- Caterpret only downloads models: the main one from Hugging Face or its copy on ModelScope, the one for handwriting from Hugging Face. The files are checked before they are used.
 - The model opens when you need it and closes itself after 10 minutes without use.
 
 ## Three shortcuts
@@ -145,7 +146,7 @@ Caterpret lives in the menu bar. The interface is in English, Traditional Chines
 
 1. Download `Caterpret.zip` from [Releases](../../releases/latest) (about 130 MB), unzip it, and drag Caterpret to Applications.
 2. Open it. macOS will stop it the first time, because the app is not notarized by Apple. Go to **System Settings › Privacy & Security** and click **Open Anyway**. [Apple explains this here.](https://support.apple.com/en-us/102445)
-3. In the window that opens, click **Download**. This gets the model: 800 MB, only once. You can pause it and go on later.
+3. In the window that opens, click **Download**. This gets the model: 800 MB, only once. You can pause it and go on later. If you often read handwriting, tick **Read handwritten formulas, too** first (170 MB more), or add it later in the settings.
 4. The first time you frame something, macOS asks whether Caterpret may record the screen. Turn it on in **System Settings › Privacy & Security › Screen & System Audio Recording**, then reopen Caterpret.
 
 <p align="center"><img src="docs/images/en/download.png" width="640" alt="The Caterpret window with the model being downloaded and a Pause button"></p>
@@ -157,7 +158,7 @@ Captions work without the model, and so does translation, which then reads the t
 ## When another tool is the better choice
 
 - **You use Windows or Linux:** [OpenMathpix](https://github.com/JhuoW/OpenMathpix) is free, works offline, and also copies equations for Word.
-- **You need whole PDFs or handwriting:** [Mathpix](https://mathpix.com/pricing/snip) is made for that. The free plan covers 10 images and 10 PDF pages a month.
+- **You need whole PDFs:** [Mathpix](https://mathpix.com/pricing/snip) is made for that. The free plan covers 10 images and 10 PDF pages a month.
 
 <sub>Checked in December 2026.</sub>
 
@@ -200,6 +201,6 @@ The code and the icons are under the [MIT License](LICENSE).
 
 **The character pictures are not.** They are fan art by ApprenTice, lmy414, Claude大小姐的日记本, CatVinci Studio, wangshenze, P1antera and others after designs by ZipZipPipe, almost all under CC BY-NC-SA 4.0 ([who made what](Resources/mascots/NOTICE.md)): share them with credit and under the same license, but not commercially. If you need a version for commercial use, delete them; the app works without.
 
-Caterpret typesets formulas with [Temml](https://temml.org) (MIT) and reads them with [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL) (Apache 2.0), run by [mlx-vlm](https://github.com/Blaizzy/mlx-vlm) (MIT). [Everything else that is inside](THIRD_PARTY_LICENSES.md).
+Caterpret typesets formulas with [Temml](https://temml.org) (MIT) and reads them with [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL) (Apache 2.0), run by [mlx-vlm](https://github.com/Blaizzy/mlx-vlm) (MIT). The model for handwriting is [screen2tex](https://huggingface.co/wei2hu0/screen2tex-student-104m) by Wei Zhuo, under CC BY-NC-SA 4.0, so not for commercial use. It is only there if you download it. [Everything else that is inside](THIRD_PARTY_LICENSES.md).
 
 Word is a trademark of Microsoft. Caterpret is not affiliated with Microsoft, Anthropic, OpenAI, Google or any other company named here.

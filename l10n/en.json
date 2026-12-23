@@ -263,5 +263,20 @@
  "換成簡體，以後也一樣": "Switch to Simplified, also from now on",
  "換成繁體，以後也一樣": "Switch to Traditional, also from now on",
  "讓{0}休息": "Let {0} rest",
- "叫{0}出來": "Call {0}"
+ "叫{0}出來": "Call {0}",
+ "也要讀手寫公式": "Read handwritten formulas, too",
+ "多 {0}，之後也能再加": "{0} more. You can also add it later",
+ "手寫公式": "Handwritten formulas",
+ "正在下載手寫公式的模型": "Downloading the model for handwriting",
+ "可以讀手寫公式了": "Ready for handwriting",
+ "讀完公式，按截圖上面的「手寫」。": "After a reading, click Handwritten above the screenshot.",
+ "要移除手寫公式的模型嗎？": "Remove the model for handwriting?",
+ "之後要用，得再下載一次。": "To use it again, you have to download it again.",
+ "{0}，手寫的讀得更準。限非商業使用。": "{0}. Reads handwriting better. For non-commercial use only.",
+ "screen2tex，{0}，限非商業使用。": "screen2tex, {0}. For non-commercial use only.",
+ "手寫": "Handwritten",
+ "印刷": "Printed",
+ "當成印刷的再讀一次": "Read it again as print",
+ "當成手寫的再讀一次": "Read it again as handwriting",
+ "公式的樣子": "Kind of formula"
 }

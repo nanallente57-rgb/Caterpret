@@ -1,7 +1,7 @@
 import AppKit
 
 // Command-line modes for testing; with no arguments the menu bar app starts.
-//   --download-model [seconds] [again]  download the formula model (pause after some seconds, go on at once), print the progress
+//   --download-model|--download-hand [seconds] [again]  download the formula model or the one for handwriting (pause after some seconds, go on at once), print the progress
 //   --convert <latex>                 print Word-ready MathML
 //   --copy-word <latex>               put Word-ready MathML on the clipboard
 //   --recognize <png>                 run the selected engine (CATERPRET_ENGINE=local|cloud), print JSON
@@ -17,10 +17,10 @@ func printJSON(_ o: Any) {
     print(String(data: d, encoding: .utf8)!)
 }
 
-if args.count >= 2, args[1] == "--download-model" {
+if args.count >= 2, ["--download-model", "--download-hand"].contains(args[1]) {
     Task { @MainActor in
         var again = args.count > 3
-        let m = ModelStore.shared
+        let m = args[1] == "--download-hand" ? ModelStore.hand : .shared
         var stop = args.count > 2 ? Date().addingTimeInterval(Double(args[2]) ?? 0) : .distantFuture
         m.download()
         while [.downloading, .checking].contains(m.state) {

@@ -1,0 +1,11 @@
+screen2tex student 104M, by Wei Zhuo (Nanyang Technological University).
+
+The model weights and the other files in this repository are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The license follows from the training data: CROHME (CC BY-NC-SA 3.0) and MathWriting
+(CC BY-NC-SA 4.0) permit non-commercial use with share-alike terms, and HME100K is released by
+TAL for non-commercial use.

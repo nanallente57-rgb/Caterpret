@@ -213,6 +213,35 @@ struct ChineseSwitch: View {
     }
 }
 
+/// Is the formula in the screenshot printed or handwritten? Looks and works like 繁|简
+struct HandSwitch: View {
+    let on: Bool
+    let pick: (Bool) -> Void
+    @Environment(\.isEnabled) private var enabled
+    @Namespace private var space
+    @State private var over = false
+
+    var body: some View {
+        Button { withAnimation(.spring(duration: 0.3, bounce: 0.25)) { pick(!on) } } label: {
+            HStack(spacing: 0) {
+                ForEach([false, true], id: \.self) { hand in
+                    Text(hand ? T("手寫") : T("印刷")).font(.system(size: 11, weight: hand == on ? .semibold : .regular)).fixedSize()
+                        .foregroundStyle(hand == on ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(.secondary))
+                        .padding(.horizontal, 7).frame(minWidth: 34).frame(height: 17)
+                        .background { if hand == on { Capsule().fill(Theme.accent.opacity(0.16)).matchedGeometryEffect(id: "now", in: space) } }
+                }
+            }
+            .padding(1)
+            .background(Capsule().fill(over && enabled ? Theme.hoverFill : Color.primary.opacity(0.04)))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .onHover { over = $0 }
+        .help(on ? T("當成印刷的再讀一次") : T("當成手寫的再讀一次"))
+        .accessibilityLabel(T("公式的樣子")).accessibilityValue(on ? T("手寫") : T("印刷"))
+    }
+}
+
 /// Capsule buttons for the floating windows: filled for the main action, quiet for the rest. The system's own
 /// glass buttons go grey in a window that is not key, and these windows often are not.
 struct PillButtonStyle: ButtonStyle {

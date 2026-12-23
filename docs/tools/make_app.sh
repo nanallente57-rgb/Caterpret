@@ -48,6 +48,6 @@ A="$W/$NAME.app/Contents"
 swiftc -Onone -sdk $SDK -target arm64-apple-macos26.0 "$W"/src/Sources/*.swift -o "$A/MacOS/$NAME" 2>&1 | grep "error:" && exit 1
 swiftc -sdk $SDK "$W/src/l10n/hans.swift" -o "$W/hans"
 python3 -B "$W/src/l10n/build.py" "$W/hans" "$A/Resources" > /dev/null
-cp "$W/src/Info.plist" "$A/"; cp "$ROOT"/Resources/{temml.min.js,StatusIcon*.png,AppIcon.icns} "$ROOT/engine/ocr_server.py" "$A/Resources/"; cp -R "$ROOT/Resources/mascots" "$A/Resources/"; ln -s "$ROOT/build.noindex/python" "$A/Resources/python"
+cp "$W/src/Info.plist" "$A/"; cp "$ROOT"/Resources/{temml.min.js,StatusIcon*.png,AppIcon.icns} "$ROOT"/engine/{ocr_server,hand}.py "$A/Resources/"; cp -R "$ROOT/Resources/mascots" "$A/Resources/"; ln -s "$ROOT/build.noindex/python" "$A/Resources/python"
 codesign --force --sign "$(<"$ROOT/.signing")" --options runtime --entitlements "$ROOT/Resources/Caterpret.entitlements" --timestamp=none "$W/$NAME.app"
 echo "built $W/$NAME.app"
