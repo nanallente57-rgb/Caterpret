@@ -23,7 +23,7 @@ It translates what you see and captions what you hear, too. And you never read a
 - **No more retyping.** Frame a formula. It is read in 0.3 seconds, and you paste it into Word as an equation you can edit. How many is that this month? No need to count.
 - **Read and listen in another language.** Frame a paragraph to translate it. Lectures, videos and calls get subtitles in two languages while you listen.
 - **Offline, free, no account.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, and the source is open.
-- **Good company.** Claude, GPT the dragon and Gemini the cat look over the edge of the captions, drink tea, peek and doze off. They never cover a word.
+- **Good company.** Claude, GPT and Gemini look over the edge of the captions, drink tea, peek and doze off. They never cover a word.
 
 <p align="center"><img src="docs/images/ai-chan.gif" width="820" alt="Claude, GPT and Gemini take turns coming up slowly from behind the caption bar with bubble tea, hands over the face, a cup of tea and light sticks, then hide again"></p>
 

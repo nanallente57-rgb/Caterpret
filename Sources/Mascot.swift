@@ -8,7 +8,7 @@ enum Mascot: String, CaseIterable, Identifiable {
     /// Who keeps a local model company (nobody until found and picked), and whether the others come with their keys
     static let localKey = "mascot", cloudKey = "mascot.cloud"
     var id: String { rawValue }
-    var name: String { switch self { case .claude: T("Claude 娘"); case .gpt: T("GPT 龍娘"); case .gemini: T("Gemini 娘") } }
+    var name: String { switch self { case .claude: T("Claude 娘"); case .gpt: T("GPT 娘"); case .gemini: T("Gemini 娘") } }
     init(_ s: CloudService) { switch s { case .claude: self = .claude; case .openai: self = .gpt; case .gemini: self = .gemini } }
 
     @MainActor func image(_ pose: MascotPose) -> NSImage? { image(named: pose.file) }
