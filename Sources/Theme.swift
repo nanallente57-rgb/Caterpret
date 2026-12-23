@@ -35,12 +35,14 @@ struct Look {
     var title = Title.plain
     /// 冷色和暖色是照淺色設計的，視窗固定淺色；角色的配色深淺都有
     var lightOnly = false
+    /// 面板圖示的毛色
+    var cat = CatCoat.calico
 
     static let native = Look(name: "native")
     /// 冷白實驗台、極細的線；藍色只用在選取和指示（參考 stringers 的 Zeiss 研究）
-    static let zeiss = Look(name: "zeiss", accent: Theme.hex(0x0A4AB4), paper: Theme.hex(0xF4F6F9), sidebar: Theme.hex(0xE9EDF2), glass: Theme.hex(0xF2F5FA), title: .light, lightOnly: true)
+    static let zeiss = Look(name: "zeiss", accent: Theme.hex(0x0A4AB4), paper: Theme.hex(0xF4F6F9), sidebar: Theme.hex(0xE9EDF2), glass: Theme.hex(0xF2F5FA), title: .light, lightOnly: true, cat: .cow)
     /// 米白紙面、珊瑚色；標題用襯線（宋體）（參考 awesome-design-md 的 Claude 研究）。玻璃會把顏色變濃，所以用偏橘的米色，直接用紙色會變成橄欖綠
-    static let claude = Look(name: "claude", accent: Theme.hex(0xCC785C), paper: Theme.hex(0xFAF9F5), sidebar: Theme.hex(0xF5F0E8), glass: Theme.hex(0xFFF6EF), title: .serif, lightOnly: true)
+    static let claude = Look(name: "claude", accent: Theme.hex(0xCC785C), paper: Theme.hex(0xFAF9F5), sidebar: Theme.hex(0xF5F0E8), glass: Theme.hex(0xFFF6EF), title: .serif, lightOnly: true, cat: .ginger)
 }
 
 /// 從她們身上取的顏色：強調色＝頭髮或眼睛，紙色＝衣服
@@ -48,11 +50,11 @@ extension Mascot {
     var look: Look {
         switch self {
         case .claude: Look(name: "with-claude", accent: Theme.dynamic(light: 0xBC5630, dark: 0xD9703F), paper: Theme.dynamic(light: 0xFDF6EF, dark: 0x2B211C),
-                           sidebar: Theme.dynamic(light: 0xF8E9DC, dark: 0x35281F), glass: Theme.dynamic(light: 0xFFEFE2, dark: 0x3A2A20), title: .serif)
+                           sidebar: Theme.dynamic(light: 0xF8E9DC, dark: 0x35281F), glass: Theme.dynamic(light: 0xFFEFE2, dark: 0x3A2A20), title: .serif, cat: .ginger)
         case .gpt: Look(name: "with-gpt", accent: Theme.dynamic(light: 0x6E6190, dark: 0x8F83B8), paper: Theme.dynamic(light: 0xFBFAFD, dark: 0x232227),
-                        sidebar: Theme.dynamic(light: 0xF1EFF5, dark: 0x2B2930), glass: Theme.dynamic(light: 0xFAF8FD, dark: 0x2E2B35), title: .light)
+                        sidebar: Theme.dynamic(light: 0xF1EFF5, dark: 0x2B2930), glass: Theme.dynamic(light: 0xFAF8FD, dark: 0x2E2B35), title: .light, cat: .silver)
         case .gemini: Look(name: "with-gemini", accent: Theme.dynamic(light: 0x5A59C2, dark: 0x7B7AE2), paper: Theme.dynamic(light: 0xF3F3FE, dark: 0x1F1E33),
-                           sidebar: Theme.dynamic(light: 0xE5E5FB, dark: 0x28274A), glass: Theme.dynamic(light: 0xEBEBFF, dark: 0x2C2B52))
+                           sidebar: Theme.dynamic(light: 0xE5E5FB, dark: 0x28274A), glass: Theme.dynamic(light: 0xEBEBFF, dark: 0x2C2B52), cat: .blue)
         }
     }
 }

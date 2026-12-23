@@ -18,7 +18,8 @@ final class UISnapshot: NSObject, NSApplicationDelegate {
         let formula = ResultPanel(converter: try! MathConverter(temmlURL: Bundle.main.url(forResource: "temml.min", withExtension: "js")!))
         let translate = TranslatePanel(), bar = CaptionOverlay(engine: engine, onTranscript: {})
         let script = TranscriptWindow(engine: engine); script.level = .floating
-        keep = [status, formula, translate, bar, script]
+        let main = MainWindow(model: model); main.level = .floating; main.setFrameAutosaveName("")
+        keep = [status, formula, translate, bar, script, main]
         let keep = keep, only = (ProcessInfo.processInfo.environment["ONLY"] ?? "working,formula,translate,captions,status").split(separator: ",").map(String.init)
         let shot = URL(fileURLWithPath: j["formulaImage"] as! String), text = URL(fileURLWithPath: j["textImage"] as! String)
         // Glass takes on what is behind it: a plain light sheet, so the pictures do not depend on the desktop.
@@ -36,7 +37,8 @@ final class UISnapshot: NSObject, NSApplicationDelegate {
                 let who = Mascot(rawValue: UserDefaults.standard.string(forKey: "mascot") ?? ""), name = ProcessInfo.processInfo.environment["POSE"]
                 bar.company.force = who?.captionPoses.first { $0.name == name && ($0.way == .swing) == (side == "top") }; bar.orderFrontRegardless(); bar.company.redo() }),
             ("status", status, 0.8, { bar.orderOut(nil); sheet.contentView = NSView(); sheet.setFrame(NSScreen.main!.frame, display: true); status.setFrameTopLeftPoint(NSPoint(x: 300, y: 800)); status.makeKeyAndOrderFront(nil) }),
-            ("script", script, 0.9, { engine.debugFill(); script.setFrame(NSRect(x: 300, y: 200, width: 600, height: 502), display: true); script.makeKeyAndOrderFront(nil) })]
+            ("script", script, 0.9, { engine.debugFill(); script.setFrame(NSRect(x: 300, y: 200, width: 600, height: 502), display: true); script.makeKeyAndOrderFront(nil) }),
+            ("download", main, 3.2, { main.setContentSize(NSSize(width: 760, height: 560)); main.center(); main.makeKeyAndOrderFront(nil); ModelStore.shared.download() })]      // with download.py
         // formulas with one of Claude's surprises next to them, see surprises.py
         let eggs: [(String, NSWindow, Double, () -> Void)] = (j["surprises"] as? [[String: Any]] ?? []).map { s in
             let egg = s["egg"] as! String

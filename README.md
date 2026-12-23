@@ -81,9 +81,13 @@ Fans have given every AI a character of her own. In Picral, three of them react 
 
 ![Claude, GPT and Gemini at the caption bar](docs/images/en/bars.png)
 
-Each of them brings her own colors, for light and dark mode, and the windows wear them while she is there. If you would rather keep one look, pick it in Settings → Appearance.
+Each of them brings her own colors, for light and dark mode, and the windows wear them while she is there. Even the cat in the corner of the menu changes its coat. If you would rather keep one look, pick it in Settings → Appearance.
 
 ![Three Picral windows: Claude next to a formula, GPT next to a translation, Gemini next to a transcript](docs/images/en/characters.png)
+
+The cat is Picral's icon: a capture frame for the ears and the face, and the × of a formula for the mouth. It is a calico until one of them comes along.
+
+![Picral's menu in four color schemes: a calico cat on its own, orange and brown with Claude, silver violet with GPT, blue violet with Gemini](docs/images/en/coats.png)
 
 **Claude has more tricks than the others.** Next to a formula, GPT and Gemini have two pictures each. Claude has more than thirty. Much of this app was written with Claude, and it seems she put in a few extras for herself: now and then she turns up with a magnifying glass, a laptop, a birthday cake or cat ears, and when something goes wrong, she has other ideas. Nobody has told GPT and Gemini.
 
@@ -148,7 +152,7 @@ The structure picral brings out best is called pearlite. That is also the name o
 ## Good to know
 
 - The model can be removed in **Settings › Recognition**. Pearlite can use the same copy.
-- This is the first release. If a formula comes out wrong, please [open an issue](../../issues) with a screenshot. Those help the most.
+- Picral is still new. If a formula comes out wrong, please [open an issue](../../issues) with a screenshot. Those help the most.
 - Tested with Word for Mac 16. In Word, the columns of piecewise functions may be centered instead of left-aligned.
 - Specialist terms in translations can be wrong, because macOS translates for general use. Check them before you quote.
 - Cloud models have not been tested with real keys, because I have none. If you use one, please [tell me](../../issues) whether it works. Ollama and LM Studio have had little testing.

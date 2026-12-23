@@ -25,6 +25,11 @@ for p in en:en zh-TW:zh-Hant zh-CN:zh-Hans; do
   for w in working,formula,surprises:claude translate:gpt script:gemini; do
     open -n -W "$W/$NAME.app" --env SNAP_JSON="$W/${p%%:*}/snap.json" --env ONLY=${w%%:*} --args --ui-snapshot "$W/${p%%:*}/with" -uiLanguage ${p##*:} -uiTheme auto -engine builtin -mascot ${w##*:}
   done
+  # the menu bar panel with each of them: the cat in its corner changes its coat
+  for m in claude gpt gemini; do
+    open -n -W "$W/$NAME.app" --env SNAP_JSON="$W/${p%%:*}/snap.json" --env ONLY=status --args --ui-snapshot "$W/${p%%:*}/with-$m" -uiLanguage ${p##*:} -uiTheme auto -engine builtin -mascot $m
+  done
+  python3 "${0:A:h}/download.py" "$W" ${p%%:*} ${p##*:}
   # the caption bar in the three places she lives in
   for m in claude:bottom:boba gpt:top:write gemini:side:tea; do q=(${(s.:.)m})
     open -n -W "$W/$NAME.app" --env SNAP_JSON="$W/${p%%:*}/snap.json" --env ONLY=captions --env BAR=$q[2] --env POSE=$q[3] --args --ui-snapshot "$W/${p%%:*}/bar-$q[1]" -uiLanguage ${p##*:} -uiTheme auto -engine builtin -live.mascotDown NO -mascot $q[1]

@@ -65,6 +65,7 @@ final class StatusPanel: NSPanel {
 struct StatusView: View {
     @ObservedObject var model: AppModel
     private var mascot = MascotChoice()
+    private let look = LookNow()
     @ObservedObject private var formulas = ModelStore.shared
     let dismiss: () -> Void
 
@@ -122,7 +123,7 @@ struct StatusView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 26, height: 26)
+            CatIcon(coat: look.now.cat).frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Picral").font(Theme.titleFont(15))
                 if model.liveRunning { Text(T("聽聲翻譯進行中")).font(.caption).foregroundStyle(.tint) }

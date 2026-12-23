@@ -4,7 +4,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 W, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 SECONDS = f"{json.loads((W / 'formula.json').read_text())['seconds']:.1f}"
-INK, YELLOW, PAPER = (34, 28, 16), (246, 201, 50), (243, 239, 228)
+# the calico cat of the icon: dark brown, orange, and a paler orange behind the windows
+INK, ORANGE, GROUND = (46, 38, 36), (242, 153, 74), (250, 227, 198)
 STEPS = {"en": ["Frame the formula: ⌃⌘M", "Read on your Mac in 0.3 s", "Press ⌘V in Word", "It is a real equation. Edit it."],
          "zh-TW": ["框選公式：⌃⌘M", "在你的 Mac 上辨識，0.3 秒", "到 Word 按 ⌘V", "貼上的是真的方程式，可以直接改"],
          "zh-CN": ["框选公式：⌃⌘M", "在你的 Mac 上识别，0.3 秒", "到 Word 按 ⌘V", "粘贴的是真的公式，可以直接改"]}
@@ -34,11 +35,11 @@ def rounded(im, r):
 
 
 def drop(base, im, xy, blur=26, dy=14, dark=70):
-    sh = Image.new("RGBA", base.size, (0, 0, 0, 0)); a = Image.new("RGBA", im.size, (30, 24, 8, dark)); a.putalpha(im.getchannel("A").point(lambda v: v * dark // 255))
+    sh = Image.new("RGBA", base.size, (0, 0, 0, 0)); a = Image.new("RGBA", im.size, (60, 36, 12, dark)); a.putalpha(im.getchannel("A").point(lambda v: v * dark // 255))
     sh.paste(a, (xy[0], xy[1] + dy), a); base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur))); base.alpha_composite(im, xy)
 
 
-def lamellae(size, base=YELLOW, line=(236, 185, 28), gap=26):
+def lamellae(size, base=GROUND, line=(246, 216, 180), gap=26):
     """Pearlite's layers, very quiet, as a background"""
     import math
     w, h = size; im = Image.new("RGB", (w, h), base); d = ImageDraw.Draw(im)
@@ -58,9 +59,9 @@ def hero(lang):
 
     def add(im, step, ms, t=1.0):
         c = Image.new("RGBA", (1200, 664), INK + (255,)); c.paste(im, (0, 0)); d = ImageDraw.Draw(c)
-        s = STEPS[lang][step].replace("0.3", SECONDS); d.ellipse([34, 616, 66, 648], fill=YELLOW); d.text((50, 632), str(step + 1), font=font(19), fill=INK, anchor="mm")
+        s = STEPS[lang][step].replace("0.3", SECONDS); d.ellipse([34, 616, 66, 648], fill=ORANGE); d.text((50, 632), str(step + 1), font=font(19), fill=INK, anchor="mm")
         text(d, (82, 632), s, 22, lang, (255, 250, 236))
-        for i in range(4): d.rounded_rectangle([1052 + i * 30, 628, 1074 + i * 30, 636], 4, fill=YELLOW if i <= step else (92, 82, 58))
+        for i in range(4): d.rounded_rectangle([1052 + i * 30, 628, 1074 + i * 30, 636], 4, fill=ORANGE if i <= step else (98, 86, 80))
         frames.append(c.convert("RGB")); times.append(ms)
 
     def cross(im, x, y):
@@ -100,6 +101,15 @@ def stills(lang):
     bg = lamellae((2400, 1240)); t = rounded(Image.open(L / "win/translate.png").convert("RGB"), 32); drop(bg, t, ((2400 - t.width) // 2, (1240 - t.height) // 2 - 6), 40, 24, 110); flat(bg, o / "translate.png", 1600)
     flat(rounded(Image.open(L / "win/captions.png").convert("RGB"), 1), o / "captions.png", 1600)
     s = Image.open(L / "win/status.png").convert("RGB"); flat(s, o / "menu.png", s.width)
+    s = rounded(Image.open(L / "win/download.png").convert("RGB"), 52); bg = lamellae((s.width + 280, s.height + 240)); drop(bg, s, (140, 114), 40, 24, 110); flat(bg, o / "download.png", 1280)
+
+
+def coats(lang):
+    """The menu bar panel with nobody there and with each of the three: the cat in the corner changes its coat"""
+    ims = [Image.open(W / lang / f"{d}/status.png").convert("RGB") for d in ("win", "with-claude", "with-gpt", "with-gemini")]
+    ims = [im.crop((48, 10, 608, im.height - 48)) for im in ims]; bg = lamellae((2400, max(im.height for im in ims) + 120))
+    for k, im in enumerate(ims): drop(bg, rounded(im, 32), (32 + k * 592, 56), 34, 20, 100)
+    flat(bg, OUT / lang / "coats.png", 1600)
 
 
 def characters(lang):
@@ -146,5 +156,5 @@ def social(name="Picral"):
     w = rounded(Image.open(W / "en/win/formula.png").convert("RGB"), 32); w = w.resize((1150, round(1150 * w.height / w.width)), Image.LANCZOS); drop(bg, w, (1280, (1280 - w.height) // 2), 50, 30, 120); flat(bg, OUT / "social-preview.png", 1280)
 
 
-for l in STEPS: (OUT / l).mkdir(parents=True, exist_ok=True); hero(l); stills(l); characters(l); bars(l); surprises(l)
+for l in STEPS: (OUT / l).mkdir(parents=True, exist_ok=True); hero(l); stills(l); characters(l); bars(l); surprises(l); coats(l)
 gallery(); social(); Image.open(W / "icon.png").resize((256, 256), Image.LANCZOS).save(OUT / "icon.png", optimize=True)
