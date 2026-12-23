@@ -36,7 +36,7 @@ A PDF gives you a formula as a picture, or as scrambled text. In Word you build 
 - **Take it from anywhere.** PDFs, slides, web pages, a paused video. If you can see it, you can frame it.
 - **Paste a real equation.** Not an image: click into it in Word and change a symbol.
 - **Or take the LaTeX.** One click switches between Word and LaTeX, and you can correct the LaTeX before you copy.
-- **Fine for two formulas a month, too.** That is no reason to pay for a subscription. And in the week before a deadline, there is nothing to ration.
+- **Nothing to ration.** Ten formulas a month are gone after a few days of serious writing, and the handful beyond that is hardly worth a subscription.
 
 ![Nine formulas as Picral read them: Schrödinger, a rotation matrix, Navier–Stokes, Butler–Volmer, attention and others](docs/images/gallery.png)
 
