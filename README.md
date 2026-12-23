@@ -6,10 +6,13 @@
 It translates what you see and captions what you hear, too. And you never read alone: Claude, GPT and Gemini keep you company.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download for Mac</b></a> · macOS 26 or later · Apple silicon · Free
+  <a href="../../releases/latest"><b>Download for Mac</b></a> · macOS 26 or later · Apple silicon · Free<br>
+  <sub>The first time you open it, it also downloads its 800 MB model.</sub>
 </p>
 
 <p align="center">English · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p align="center"><b>⌃⌘M</b> → frame the formula → <b>⌘V</b> in Word</p>
 
 <p align="center"><img src="docs/images/en/hero.gif" width="820" alt="A formula in a paper is framed, read in a fraction of a second, pasted into a document with Command-V, and one symbol is changed"></p>
 
@@ -17,9 +20,9 @@ It translates what you see and captions what you hear, too. And you never read a
 
 ## Why Picral
 
-- **No more retyping.** Frame a formula, and 0.3 seconds later you can paste it into Word as an equation you can edit.
+- **No more retyping.** Frame a formula. It is read in 0.3 seconds, and you paste it into Word as an equation you can edit.
 - **Read and listen in another language.** Frame a paragraph to translate it. Lectures, videos and calls get subtitles in two languages while you listen.
-- **Offline, free, no account.** Once it is set up, it needs no internet. Your papers stay on your Mac, there is no monthly limit, and the source is open.
+- **Offline, free, no account.** Once it is set up, it needs no internet and no API key. Your papers stay on your Mac, there is no monthly limit, and the source is open.
 - **Good company.** Claude, GPT the dragon and Gemini the cat look over the edge of the captions, drink tea, peek and doze off. They never cover a word.
 
 <p align="center"><img src="docs/images/ai-chan.gif" width="820" alt="Claude, GPT and Gemini take turns coming up slowly from behind the caption bar with bubble tea, hands over the face, a cup of tea and light sticks, then hide again"></p>
@@ -50,6 +53,22 @@ Chinese appears the way you write it, Traditional or Simplified. To change that,
 
 It listens to English, Japanese, Korean, Mandarin, Cantonese, French, German and Spanish.
 
+## How well does it read?
+
+I typeset 48 formulas from mathematics, physics, materials science, statistics and machine learning, and had Picral read the screenshots.
+
+| | |
+|---|---|
+| Read correctly | **47 of 48** |
+| Became an equation in Word | **47 of 48** |
+| Time to read one | **0.3 s** on an M4 Pro, without framing and pasting. About 2 s for the first one, while the model opens |
+
+Of the 47, 42 are identical to the original when a program compares them. The other 5 (a limit, Cauchy–Schwarz, Michaelis–Menten, standard deviation and correlation) are only written differently, for example with a longer bar over the mean. Set side by side, they are the same formulas. The one it got wrong is a nested continued fraction.
+
+I checked the equations with Word's own converter. The [formulas](docs/tools/formulas.json), the [results](docs/tools/results.json) and the [test](docs/tools/bench.py) are all here.
+
+These were clean, printed formulas. Handwriting is much harder: in an earlier test, it read 6 of 15.
+
 ## You never read alone
 
 Fans have given every AI a character of her own. In Picral, three of them react to what you are doing.
@@ -74,24 +93,10 @@ Each of them brings her own colors, for light and dark mode, and the windows wea
 
 <sub>Unofficial fan art. [Who made it](Resources/mascots/NOTICE.md)</sub>
 
-## How well does it read?
-
-I typeset 48 formulas from mathematics, physics, materials science, statistics and machine learning, and had Picral read the screenshots.
-
-| | |
-|---|---|
-| Read correctly | **47 of 48** |
-| Became an equation in Word | **47 of 48** |
-| Typical time | **0.3 s** on an M4 Pro, about 2 s for the first one |
-
-The one it got wrong is a nested continued fraction. I checked the equations with Word's own converter. The [formulas](docs/tools/formulas.json), the [results](docs/tools/results.json) and the [test](docs/tools/bench.py) are all here.
-
-These were clean, printed formulas. Handwriting is much harder: in an earlier test, it read 6 of 15.
-
 ## Your papers stay on your Mac
 
 - Formulas are read by a model that runs on your Mac. Translation and speech recognition are the ones built into macOS.
-- Nothing is uploaded, unless you choose a cloud model (Claude, OpenAI or Gemini) and enter your own API key.
+- Nothing is uploaded, unless you choose a cloud model (Claude, OpenAI or Gemini) and enter your own API key. Cloud models have not been tested yet.
 - It needs one permission, **Screen & System Audio Recording**, to take the screenshots and to hear what it captions. The microphone is only needed if you want to caption that.
 - The only thing Picral downloads is the model, from Hugging Face or its copy on ModelScope. The file is checked before it is used.
 - The model opens when you need it and closes itself after 10 minutes without use.
@@ -117,6 +122,7 @@ Picral lives in the menu bar. The interface is in English, Traditional Chinese a
 1. Download `Picral.zip` from [Releases](../../releases/latest) (about 130 MB), unzip it, and drag Picral to Applications.
 2. Open it. macOS will stop it the first time, because the app is not notarized by Apple. Go to **System Settings › Privacy & Security** and click **Open Anyway**. [Apple explains this here.](https://support.apple.com/en-us/102445)
 3. In the window that opens, click **Download**. This gets the model: 800 MB, only once. You can pause it and go on later.
+4. The first time you frame something, macOS asks whether Picral may record the screen. Turn it on in **System Settings › Privacy & Security › Screen & System Audio Recording**, then reopen Picral.
 
 <p align="center"><img src="docs/images/en/download.png" width="640" alt="The Picral window with the model being downloaded and a Pause button"></p>
 
