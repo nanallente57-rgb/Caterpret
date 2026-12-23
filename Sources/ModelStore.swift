@@ -14,7 +14,7 @@ final class ModelStore: ObservableObject {
     nonisolated static let sha256 = "e19e04a560fca10ccdd47efcb7ff42732dc195f3889d21bd335fa1564e26e553"
     /// The same file in two places: Hugging Face, and ModelScope for where Hugging Face cannot be reached.
     nonisolated static let sources: [URL] = {
-        if let u = ProcessInfo.processInfo.environment["PICRAL_MODEL_URL"].flatMap(URL.init) { return [u] }
+        if let u = ProcessInfo.processInfo.environment["CATERPRET_MODEL_URL"].flatMap(URL.init) { return [u] }
         let all = ["https://huggingface.co/mlx-community/\(name)/resolve/d3fd9cb05f2ae735f556aa94d677da2248e44673/\(weights)",
                    "https://www.modelscope.cn/models/mlx-community/\(name)/resolve/master/\(weights)"].compactMap(URL.init)
         return Locale.current.region?.identifier == "CN" ? all.reversed() : all
@@ -205,7 +205,7 @@ private final class Transfer: NSObject, URLSessionDataDelegate, @unchecked Senda
                 let session = URLSession(configuration: config, delegate: t, delegateQueue: queue)
                 var r = URLRequest(url: url)
                 r.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
-                r.setValue("Picral", forHTTPHeaderField: "User-Agent")
+                r.setValue("Caterpret", forHTTPHeaderField: "User-Agent")
                 if from > 0 { r.setValue("bytes=\(from)-", forHTTPHeaderField: "Range") }
                 session.dataTask(with: r).resume()
                 session.finishTasksAndInvalidate()

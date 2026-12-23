@@ -2,9 +2,9 @@
 import json, os, subprocess, sys, time, urllib.request
 from pathlib import Path
 W = Path(sys.argv[1]).resolve(); ROOT = Path(__file__).resolve().parents[2]; SUP = Path.home() / "Library/Application Support/PaddleOCR-VL"
-env = {**os.environ, "PICRAL_TOKEN": "demo", "PICRAL_PARENT_PID": str(os.getpid()), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HOME": str(W / "hf")}
+env = {**os.environ, "CATERPRET_TOKEN": "demo", "CATERPRET_PARENT_PID": str(os.getpid()), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HOME": str(W / "hf")}
 t0 = time.time()
-srv = subprocess.Popen([ROOT / "build.noindex/python/bin/PicralEngine", "-I", "-B", ROOT / "engine/ocr_server.py", "--model", SUP / "models/PaddleOCR-VL-1.6-5bit"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, text=True)
+srv = subprocess.Popen([ROOT / "build.noindex/python/bin/CaterpretEngine", "-I", "-B", ROOT / "engine/ocr_server.py", "--model", SUP / "models/PaddleOCR-VL-1.6-5bit"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, text=True)
 try:
     port, times = srv.stdout.readline().split()[1], []
     for _ in range(4):

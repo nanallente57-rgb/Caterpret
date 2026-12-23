@@ -6,12 +6,12 @@ import UniformTypeIdentifiers
 /// It maps the drag to device pixels itself on every display, so there is no point/pixel or multi-display
 /// coordinate math in this app that could drift, and the PNG is used as-is (never redrawn through NSImage).
 enum Capture {
-    static var permissionHint: String { T("到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」打開 Picral，再重新打開 App。不想打開的話，也可以先按 ⌃⇧⌘4 截圖，再按 ⌃⌥⌘M。") }
+    static var permissionHint: String { T("到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」打開 Caterpret，再重新打開 App。不想打開的話，也可以先按 ⌃⇧⌘4 截圖，再按 ⌃⌥⌘M。") }
 
     /// Returns nil when the user pressed Esc. A capture that produced no file for any other reason is an error,
     /// so a missing permission never looks like "nothing happened".
     static func interactive(completion: @escaping (Result<URL?, Error>) -> Void) {
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Picral-\(UUID().uuidString).png")
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Caterpret-\(UUID().uuidString).png")
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         p.arguments = ["-i", "-x", "-o", "-t", "png", out.path]   // -i select, -x no sound, -o no window shadow
@@ -51,7 +51,7 @@ enum Capture {
     /// Image already on the clipboard (e.g. from ⌃⇧⌘4). Needs no Screen Recording permission.
     static func fromClipboard() throws -> URL {
         let pb = NSPasteboard.general
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Picral-\(UUID().uuidString).png")
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Caterpret-\(UUID().uuidString).png")
         // Any image type (macOS 27 screenshots arrive as public.heic), decoded at its native pixel size.
         for item in pb.pasteboardItems ?? [] {
             for t in item.types where UTType(t.rawValue)?.conforms(to: .image) == true {

@@ -1,9 +1,9 @@
-"""Tests the model download of a built Picral.app against a local server that misbehaves on purpose.
-test_download.py <Picral.app> <a complete model.safetensors> <work folder>      (about a minute, 1.6 GB of free space)"""
+"""Tests the model download of a built Caterpret.app against a local server that misbehaves on purpose.
+test_download.py <Caterpret.app> <a complete model.safetensors> <work folder>      (about a minute, 1.6 GB of free space)"""
 import hashlib, os, re, shutil, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-APP, SRC, W = Path(sys.argv[1]) / "Contents/MacOS/Picral", Path(sys.argv[2]), Path(sys.argv[3])
+APP, SRC, W = Path(sys.argv[1]) / "Contents/MacOS/Caterpret", Path(sys.argv[2]), Path(sys.argv[3])
 SIZE = SRC.stat().st_size
 how, log = {}, []
 
@@ -36,7 +36,7 @@ URL = f"http://127.0.0.1:{srv.server_port}/moved"
 
 
 def app(folder, *args, url=URL):
-    env = {**os.environ, "PICRAL_MODEL_URL": url, "PICRAL_MODEL_DIR": str(folder)}
+    env = {**os.environ, "CATERPRET_MODEL_URL": url, "CATERPRET_MODEL_DIR": str(folder)}
     r = subprocess.run([APP, "--download-model", *args], env=env, capture_output=True, text=True, timeout=90); return r.stdout.strip().splitlines()[-1]
 
 
@@ -73,7 +73,7 @@ f = case("offline", rate=250e6); app(f, "1"); n = part(f).stat().st_size; t = ti
 check("no server: says so, keeps the part", s.startswith("failed") and part(f).stat().st_size == n, f"{s} ({time.time() - t:.0f} s)")
 case("", f, status=503); s = app(f); check("server error: the same", s.startswith("failed") and part(f).stat().st_size == n, s); shutil.rmtree(f.parent)
 
-img = W / "small.dmg"; subprocess.run(["hdiutil", "create", "-size", "300m", "-fs", "APFS", "-volname", "PicralTest", img], capture_output=True, check=True)
+img = W / "small.dmg"; subprocess.run(["hdiutil", "create", "-size", "300m", "-fs", "APFS", "-volname", "CaterpretTest", img], capture_output=True, check=True)
 mnt = W / "disk"; subprocess.run(["hdiutil", "attach", img, "-mountpoint", mnt, "-nobrowse"], capture_output=True, check=True)
 try: case(""); s = app(mnt / "models/model"); check("too little space: says so before downloading", s.startswith("failed") and not log, s)
 finally: subprocess.run(["hdiutil", "detach", mnt, "-force"], capture_output=True)

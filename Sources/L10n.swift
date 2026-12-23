@@ -20,7 +20,7 @@ struct UIText: ExpressibleByStringInterpolation, Hashable {
 /// 照目前的介面語言翻一段字
 func T(_ s: UIText) -> String { s.args.isEmpty ? L10n.tr(s.key) : L10n.fill(L10n.tr(s.key), s.args) }
 
-extension Notification.Name { static let languageChanged = Notification.Name("PicralLanguageChanged") }
+extension Notification.Name { static let languageChanged = Notification.Name("CaterpretLanguageChanged") }
 
 enum L10n {
     /// 設定裡選的：system（預設）／zh-Hant／zh-Hans／en

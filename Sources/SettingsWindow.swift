@@ -43,7 +43,7 @@ final class SettingsWindow: NSWindow {
     }
 
     private func host<V: View>(_ v: V) -> NSViewController {
-        let c = NSHostingController(rootView: v.formStyle(.grouped).frame(width: 480).fixedSize(horizontal: false, vertical: true).picralStyle(redraw: false))
+        let c = NSHostingController(rootView: v.formStyle(.grouped).frame(width: 480).fixedSize(horizontal: false, vertical: true).caterpretStyle(redraw: false))
         c.sizingOptions = [.preferredContentSize]
         return c
     }
@@ -68,9 +68,9 @@ private struct GeneralSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(T("打開 Picral 時顯示主視窗"), isOn: $model.showOnLaunch)
+                Toggle(T("打開 Caterpret 時顯示主視窗"), isOn: $model.showOnLaunch)
             } footer: {
-                note(T("關掉主視窗後，Picral 仍然留在選單列。"))
+                note(T("關掉主視窗後，Caterpret 仍然留在選單列。"))
             }
             Section {
                 Picker(T("語言"), selection: Binding(get: { language }, set: { L10n.set($0) })) {

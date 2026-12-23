@@ -4,7 +4,7 @@ import AppKit
 //   --download-model [seconds] [again]  download the formula model (pause after some seconds, go on at once), print the progress
 //   --convert <latex>                 print Word-ready MathML
 //   --copy-word <latex>               put Word-ready MathML on the clipboard
-//   --recognize <png>                 run the selected engine (PICRAL_ENGINE=local|cloud), print JSON
+//   --recognize <png>                 run the selected engine (CATERPRET_ENGINE=local|cloud), print JSON
 //   --models <local|cloud>            the models the selected service offers, as JSON
 //   --translate <text> [from] [to]    translate with Apple's on-device Translation framework, print JSON
 //   --ocr-translate <png>             read the text in an image with the selected model, translate, print JSON
@@ -116,7 +116,7 @@ if args.count >= 3 {
     }
 }
 
-// Thin overlay scroll bars, also with a mouse plugged in (only in Picral's own settings; same as Pearlite).
+// Thin overlay scroll bars, also with a mouse plugged in (only in Caterpret's own settings; same as Pearlite).
 UserDefaults.standard.set("WhenScrolling", forKey: "AppleShowScrollBars")
 
 let app = NSApplication.shared

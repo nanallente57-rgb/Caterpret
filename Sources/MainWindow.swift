@@ -8,21 +8,21 @@ final class MainWindow: NSWindow {
     init(model: AppModel) {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 760, height: 560),
                    styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
-        title = "Picral"
+        title = "Caterpret"
         titleVisibility = .hidden
         titlebarAppearsTransparent = true       // nothing scrolls under it: no band of its own
         titlebarSeparatorStyle = .none
         toolbarStyle = .unified
         isReleasedWhenClosed = false
         minSize = NSSize(width: 680, height: 440)
-        let host = NSHostingController(rootView: MainView(model: model).picralStyle())
+        let host = NSHostingController(rootView: MainView(model: model).caterpretStyle())
         host.sizingOptions = []
         host.sceneBridgingOptions = [.toolbars]
         contentViewController = host
         setContentSize(NSSize(width: 760, height: 560))
         Theme.paint(self)
-        if !setFrameUsingName("PicralMain") { center() }
-        setFrameAutosaveName("PicralMain")
+        if !setFrameUsingName("CaterpretMain") { center() }
+        setFrameAutosaveName("CaterpretMain")
     }
 }
 

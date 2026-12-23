@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Diag.log("launch \(Bundle.main.bundlePath) engine=\(Settings.engine.rawValue) model=\(Settings.engine.modelName) screenRecording=\(CGPreflightScreenCaptureAccess()) hotkeysTaken=\(model.hotKeyProblems)")
         // Opening the app again while it runs (double-click) always brings the window back.
         if Settings.showControlOnLaunch || modelMissing { showMain() }
-        let test = ProcessInfo.processInfo.environment["PICRAL_TEST"] ?? ""       // for looking at the download on screen
+        let test = ProcessInfo.processInfo.environment["CATERPRET_TEST"] ?? ""       // for looking at the download on screen
         if test.contains("dark") { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if test.contains("settings") { showSettings(.recognition) }
         if test.contains("download") { ModelStore.shared.download() }
@@ -85,8 +85,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         PaddleRecognizer.shared.stop()
     }
 
-    /// picral://snip, picral://clipboard, picral://translate-snip, picral://translate,
-    /// picral://live, picral://transcript, picral://settings — lets Apple's Shortcuts app (or any launcher) bind its own keyboard shortcut
+    /// caterpret://snip, caterpret://clipboard, caterpret://translate-snip, caterpret://translate,
+    /// caterpret://live, caterpret://transcript, caterpret://settings — lets Apple's Shortcuts app (or any launcher) bind its own keyboard shortcut
     /// if the built-in ones are taken.
     func application(_ application: NSApplication, open urls: [URL]) {
         for url in urls {
@@ -139,7 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
-    /// Captures start after Picral's own windows are out of the way, so they are never in the shot.
+    /// Captures start after Caterpret's own windows are out of the way, so they are never in the shot.
     func afterHidingWindows(_ f: @escaping () -> Void) {
         if mainWindow?.isVisible == true {
             mainWindow?.orderOut(nil)
@@ -213,11 +213,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem.button else { return }
         let image: NSImage?
         if statusShowsLive {
-            image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Picral")
+            image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Caterpret")
         } else {
             image = NSImage(named: "StatusIcon")
             image?.isTemplate = true
-            image?.accessibilityDescription = "Picral"
+            image?.accessibilityDescription = "Caterpret"
         }
         if button.image === image { return }
         if animated {
@@ -353,13 +353,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func fatal(_ msg: String) {
-        let a = NSAlert(); a.messageText = T("Picral 無法啟動"); a.informativeText = msg; a.runModal()
+        let a = NSAlert(); a.messageText = T("Caterpret 無法啟動"); a.informativeText = msg; a.runModal()
         NSApp.terminate(nil)
     }
 }
 
 /// The menu at the top of the screen while the main window is open. It exists all the time: ⌘C, ⌘V, ⌘Z, ⌘W and ⌘,
-/// in Picral's windows work through it even when it is not on show.
+/// in Caterpret's windows work through it even when it is not on show.
 @MainActor
 enum MainMenu {
     static func make(target: AppDelegate) -> NSMenu {
@@ -377,15 +377,15 @@ enum MainMenu {
             i.target = t
             return i
         }
-        _ = menu("Picral", [
-            item(T("關於 Picral"), #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+        _ = menu("Caterpret", [
+            item(T("關於 Caterpret"), #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
             .separator(),
             item(T("設定…"), Selector(("menuShowSettings")), ",", to: target),
             .separator(),
-            item(T("隱藏 Picral"), #selector(NSApplication.hide(_:)), "h"),
+            item(T("隱藏 Caterpret"), #selector(NSApplication.hide(_:)), "h"),
             item(T("隱藏其他"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]),
             .separator(),
-            item(T("結束 Picral"), #selector(NSApplication.terminate(_:)), "q"),
+            item(T("結束 Caterpret"), #selector(NSApplication.terminate(_:)), "q"),
         ])
         // 快捷鍵是全系統的（HotKey.swift），這裡只列出來
         let tools = menu(T("工具"), [

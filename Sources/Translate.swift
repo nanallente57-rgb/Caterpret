@@ -78,7 +78,7 @@ final class TranslationLanguages: ObservableObject {
 enum TextReader: Hashable {
     case model(Engine), vision
     static var all: [TextReader] { Engine.allCases.map(Self.model) + [.vision] }
-    static var current: TextReader { ProcessInfo.processInfo.environment["PICRAL_READER"] == "vision" || !Settings.engine.ready ? .vision : .model(Settings.engine) }
+    static var current: TextReader { ProcessInfo.processInfo.environment["CATERPRET_READER"] == "vision" || !Settings.engine.ready ? .vision : .model(Settings.engine) }
     var modelName: String { if case .model(let e) = self { e.modelName } else { T("macOS 內建辨識") } }
     func read(_ png: URL, language: String) async throws -> String {
         guard case .model(let engine) = self else { return try TextOCR.vision(png, language: language) }

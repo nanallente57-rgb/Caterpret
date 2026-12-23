@@ -6,8 +6,8 @@ import ScreenCaptureKit
 import Speech
 import Translation
 
-// 聽聲翻譯: system audio (ScreenCaptureKit, the Screen Recording permission Picral already has) or the microphone
-// → Apple's on-device SpeechAnalyzer → Apple's on-device Translation. No model ships with Picral: the speech
+// 聽聲翻譯: system audio (ScreenCaptureKit, the Screen Recording permission Caterpret already has) or the microphone
+// → Apple's on-device SpeechAnalyzer → Apple's on-device Translation. No model ships with Caterpret: the speech
 // and translation assets belong to the system, so the app stays a few hundred KB.
 
 // MARK: preferences (plain UserDefaults, usable on any macOS so the home window can show them)
@@ -109,7 +109,7 @@ enum LiveError: LocalizedError {
         case .translationMissing(let a, let b): return T("還沒下載「\(a)」和「\(b)」的翻譯語言包。到「系統設定 → 一般 → 語言與地區 → 翻譯語言」下載後再試。")
         case .translationUnsupported(let a, let b): return T("macOS 還不能把\(a)翻成\(b)。")
         case .noDisplay: return T("收不到這台 Mac 的聲音，請再試一次。")
-        case .micDenied: return T("Picral 沒有麥克風權限。到「系統設定 → 隱私權與安全性 → 麥克風」打開 Picral。")
+        case .micDenied: return T("Caterpret 沒有麥克風權限。到「系統設定 → 隱私權與安全性 → 麥克風」打開 Caterpret。")
         case .noFormat: return T("語音辨識沒有打開成功，請再試一次。")
         }
     }
@@ -394,7 +394,7 @@ final class SystemAudioCapture: NSObject, AudioCapture, SCStreamOutput, SCStream
     var onError: ((Error) -> Void)?
     private var stream: SCStream?
     private var onBuffer: (@Sendable (AVAudioPCMBuffer) -> Void)?
-    private let queue = DispatchQueue(label: "picral.system-audio")
+    private let queue = DispatchQueue(label: "caterpret.system-audio")
 
     func start(_ onBuffer: @escaping @Sendable (AVAudioPCMBuffer) -> Void) async throws {
         self.onBuffer = onBuffer

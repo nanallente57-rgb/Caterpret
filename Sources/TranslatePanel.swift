@@ -8,7 +8,7 @@ final class TranslatePanel: GlassPanel {
 
     init() {
         let m = model
-        super.init(size: NSSize(width: 560, height: 560), title: "Picral", autosave: "PicralTranslatePanel") {
+        super.init(size: NSSize(width: 560, height: 560), title: "Caterpret", autosave: "CaterpretTranslatePanel") {
             TranslateView(model: m)
         }
     }

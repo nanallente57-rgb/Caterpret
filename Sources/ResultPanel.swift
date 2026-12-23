@@ -13,7 +13,7 @@ final class ResultPanel: GlassPanel {
     init(converter: MathConverter) {
         let m = FormulaModel(converter: converter)
         model = m
-        super.init(size: NSSize(width: 580, height: 520), title: "Picral", autosave: "PicralFormulaPanel") {
+        super.init(size: NSSize(width: 580, height: 520), title: "Caterpret", autosave: "CaterpretFormulaPanel") {
             FormulaView(model: m)
         }
     }

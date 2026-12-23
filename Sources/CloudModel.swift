@@ -9,13 +9,13 @@ enum CloudService: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String { switch self { case .claude: "Claude"; case .openai: "OpenAI"; case .gemini: "Gemini" } }
     static var current: CloudService {
-        get { CloudService(rawValue: env["PICRAL_CLOUD_SERVICE"] ?? UserDefaults.standard.string(forKey: "cloud.service") ?? "") ?? .claude }
+        get { CloudService(rawValue: env["CATERPRET_CLOUD_SERVICE"] ?? UserDefaults.standard.string(forKey: "cloud.service") ?? "") ?? .claude }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "cloud.service") }
     }
     /// 選好的模型；還沒選是空的
     var model: String {
         get {
-            if let m = Self.env["PICRAL_CLOUD_MODEL"] { return m }
+            if let m = Self.env["CATERPRET_CLOUD_MODEL"] { return m }
             return self == .claude ? Settings.claudeModel.id : UserDefaults.standard.string(forKey: "cloud.model.\(rawValue)") ?? ""
         }
         nonmutating set {
@@ -38,7 +38,7 @@ enum CloudService: String, CaseIterable, Identifiable {
 
     /// 測試時可以換成這台 Mac 上的假服務，別的位址一律不收，金鑰才不會送錯地方
     fileprivate var base: String {
-        if let t = Self.env["PICRAL_CLOUD_URL"], URL(string: t)?.host == "127.0.0.1" { return "\(t)/\(rawValue)" }
+        if let t = Self.env["CATERPRET_CLOUD_URL"], URL(string: t)?.host == "127.0.0.1" { return "\(t)/\(rawValue)" }
         switch self {
         case .claude: return "https://api.anthropic.com/v1"
         case .openai: return "https://api.openai.com/v1"

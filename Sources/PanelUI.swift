@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import WebKit
 
-// Shared pieces of Picral's windows, in the same style as Pearlite (Theme.swift): the system's translucent
+// Shared pieces of Caterpret's windows, in the same style as Pearlite (Theme.swift): the system's translucent
 // material, one accent colour, quiet cards, small rounded corners.
 
 /// Floating, non-activating panel with a SwiftUI body. Esc closes it; it opens next to the pointer.
@@ -25,7 +25,7 @@ class GlassPanel: NSPanel {
         minSize = NSSize(width: 420, height: 360)
         let host = NSHostingView(rootView: content()
             .panelSurface(.popover)
-            .picralStyle()
+            .caterpretStyle()
             .ignoresSafeArea())
         host.sizingOptions = []
         contentView = host

@@ -28,6 +28,6 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), Slow); threading.Thread(target=se
 with tempfile.TemporaryDirectory() as t:
     part = Path(t) / f".{MODEL.parent.name}.download"; part.mkdir()
     with open(MODEL, "rb") as f: (part / "model.safetensors.part").write_bytes(f.read(START))
-    env = {"PICRAL_MODEL_URL": f"http://127.0.0.1:{server.server_port}/f", "PICRAL_MODEL_DIR": f"{t}/model", "ONLY": "download", "SNAP_JSON": W / LANG / "snap.json"}
-    subprocess.run(["open", "-n", "-W", W / "Picral.app", *[x for k, v in env.items() for x in ("--env", f"{k}={v}")], "--args", "--ui-snapshot", W / LANG / "win",
+    env = {"CATERPRET_MODEL_URL": f"http://127.0.0.1:{server.server_port}/f", "CATERPRET_MODEL_DIR": f"{t}/model", "ONLY": "download", "SNAP_JSON": W / LANG / "snap.json"}
+    subprocess.run(["open", "-n", "-W", W / "Caterpret.app", *[x for k, v in env.items() for x in ("--env", f"{k}={v}")], "--args", "--ui-snapshot", W / LANG / "win",
                     "-uiLanguage", UI, "-uiTheme", "native", "-engine", "builtin", "-mascot", "nobody"], check=True)

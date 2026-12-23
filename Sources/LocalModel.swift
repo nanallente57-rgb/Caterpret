@@ -13,16 +13,16 @@ enum LocalService: String, CaseIterable, Identifiable {
         switch self {
         case .ollama: "http://127.0.0.1:11434/v1"
         case .lmstudio: "http://127.0.0.1:1234/v1"
-        case .other: Self.env["PICRAL_LOCAL_URL"] ?? UserDefaults.standard.string(forKey: "local.url") ?? ""
+        case .other: Self.env["CATERPRET_LOCAL_URL"] ?? UserDefaults.standard.string(forKey: "local.url") ?? ""
         }
     }
     static var current: LocalService {
-        get { LocalService(rawValue: env["PICRAL_LOCAL_SERVICE"] ?? UserDefaults.standard.string(forKey: "local.service") ?? "") ?? .ollama }
+        get { LocalService(rawValue: env["CATERPRET_LOCAL_SERVICE"] ?? UserDefaults.standard.string(forKey: "local.service") ?? "") ?? .ollama }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "local.service") }
     }
     /// 選好的模型；還沒選是空的
     var model: String {
-        get { Self.env["PICRAL_LOCAL_MODEL"] ?? UserDefaults.standard.string(forKey: "local.model.\(rawValue)") ?? "" }
+        get { Self.env["CATERPRET_LOCAL_MODEL"] ?? UserDefaults.standard.string(forKey: "local.model.\(rawValue)") ?? "" }
         nonmutating set { UserDefaults.standard.set(newValue, forKey: "local.model.\(rawValue)") }
     }
 }
@@ -113,7 +113,7 @@ struct ServerRecognizer: Recognizer {
             return true
         }
         guard let t = img.tiffRepresentation, let png = NSBitmapImageRep(data: t)?.representation(using: .png, properties: [:]) else { return nil }
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent("Picral-model-test.png")
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("Caterpret-model-test.png")
         return (try? png.write(to: u)) != nil ? u : nil
     }
 }

@@ -50,7 +50,7 @@ struct ClaudeModel {
     static func byID(_ id: String) -> ClaudeModel { all.first { $0.id == id } ?? all[0] }
 }
 
-/// Preferences live in the app's own defaults domain (app.picral.Picral).
+/// Preferences live in the app's own defaults domain (app.caterpret.Caterpret).
 /// Every value can be overridden with an environment variable for command-line tests.
 enum Settings {
     private static let d = UserDefaults.standard
@@ -58,7 +58,7 @@ enum Settings {
     /// Log and last capture
     static let supportDir: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let u = base.appendingPathComponent("Picral")
+        let u = base.appendingPathComponent("Caterpret")
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }()
@@ -68,7 +68,7 @@ enum Settings {
     /// Regenerable caches (the engine's Hugging Face module cache) live in macOS's cache folder under the
     /// bundle ID: not backed up by Time Machine, safe to delete anytime, and found by App Cleaner.
     static let cacheDir: URL = {
-        let u = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("app.picral.Picral")
+        let u = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("app.caterpret.Caterpret")
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }()
@@ -78,7 +78,7 @@ enum Settings {
     }
 
     static var engine: Engine {
-        get { Engine(rawValue: env["PICRAL_ENGINE"] ?? d.string(forKey: "engine") ?? "") ?? .builtin }
+        get { Engine(rawValue: env["CATERPRET_ENGINE"] ?? d.string(forKey: "engine") ?? "") ?? .builtin }
         set { d.set(newValue.rawValue, forKey: "engine") }
     }
     static var outputMode: OutputMode {
@@ -86,25 +86,25 @@ enum Settings {
         set { d.set(newValue.rawValue, forKey: "outputMode") }
     }
     static var claudeModel: ClaudeModel {
-        get { ClaudeModel.byID(env["PICRAL_CLAUDE_MODEL"] ?? d.string(forKey: "claudeModel") ?? "") }
+        get { ClaudeModel.byID(env["CATERPRET_CLAUDE_MODEL"] ?? d.string(forKey: "claudeModel") ?? "") }
         set { d.set(newValue.id, forKey: "claudeModel") }
     }
     /// The small Python inside the app that runs the model (made by runtime.sh)
     static var localPython: String {
-        env["PICRAL_PYTHON"] ?? Bundle.main.resourceURL!.appendingPathComponent("python/bin/PicralEngine").path
+        env["CATERPRET_PYTHON"] ?? Bundle.main.resourceURL!.appendingPathComponent("python/bin/CaterpretEngine").path
     }
     static var localModel: String {
-        env["PICRAL_MODEL_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelStore.name)").path
+        env["CATERPRET_MODEL_DIR"] ?? paddleDir.appendingPathComponent("models/\(ModelStore.name)").path
     }
     /// Minutes the local model stays loaded after the last snip (frees ~1.5 GB RAM afterwards).
     static var localIdleMinutes: Int { d.object(forKey: "localIdleMinutes") as? Int ?? 10 }
     static var lastCaptureURL: URL { supportDir.appendingPathComponent("last-capture.png") }
 }
 
-/// Plain-text event log (no images, no API key) for diagnosing captures: ~/Library/Application Support/Picral/log.txt
+/// Plain-text event log (no images, no API key) for diagnosing captures: ~/Library/Application Support/Caterpret/log.txt
 enum Diag {
     static let url = Settings.supportDir.appendingPathComponent("log.txt")
-    private static let queue = DispatchQueue(label: "picral.log")
+    private static let queue = DispatchQueue(label: "caterpret.log")
 
     private static var trimmed = false
 
@@ -128,14 +128,14 @@ enum Diag {
 
 /// API keys are kept in the login keychain, never in defaults or on disk in plain text.
 enum Keychain {
-    private static let service = "Picral"
+    private static let service = "Caterpret"
 
     private static func item(_ account: String) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account]
     }
 
     static func key(_ account: String) -> String? {
-        if let k = ProcessInfo.processInfo.environment["PICRAL_API_KEY"], !k.isEmpty { return k }
+        if let k = ProcessInfo.processInfo.environment["CATERPRET_API_KEY"], !k.isEmpty { return k }
         var q = item(account), out: AnyObject?
         q[kSecReturnData as String] = true
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }

@@ -1,0 +1,182 @@
+[
+ {
+  "language": "en",
+  "kind": "column",
+  "characters": 189,
+  "wrong": 0,
+  "seconds": 0.54,
+  "text": "Repeated measurements never give exactly the same value. The errors are random, and when many small errors add up, they follow a bell-shaped curve. This is why the normal distribution appears in almost every field of science.",
+  "read": "Repeated measurements never give exactly the same value. The errors are random, and when many small errors add up, they follow a bell-shaped curve. This is why the normal distribution appears in almost every field of science."
+ },
+ {
+  "language": "en",
+  "kind": "column",
+  "characters": 170,
+  "wrong": 0,
+  "seconds": 0.55,
+  "text": "The specimens were austenitized at 850 °C for 30 min, quenched in oil and tempered at 200 °C for two hours. Microhardness was measured with a load of 200 g, and every value is the average of ten indentations.",
+  "read": "The specimens were austenitized at 850 °C for 30 min, quenched in oil and tempered at 200 °C for two hours. Microhardness was measured with a load of 200 g, and every value is the average of ten indentations."
+ },
+ {
+  "language": "en",
+  "kind": "column",
+  "characters": 185,
+  "wrong": 0,
+  "seconds": 0.44,
+  "text": "Although the correlation is strong, it does not establish causation. Both variables may respond independently to a third factor that was not controlled, such as temperature, humidity or the experience of the operator.",
+  "read": "Although the correlation is strong, it does not establish causation. Both variables may respond independently to a third factor that was not controlled, such as temperature, humidity or the experience of the operator."
+ },
+ {
+  "language": "en",
+  "kind": "slide",
+  "characters": 124,
+  "wrong": 0,
+  "seconds": 1.34,
+  "text": "Three questions for today: What does the electron density tell us? Why do some reactions need a catalyst? How can we predict which bond breaks first?",
+  "read": "Three questions for today: What does the electron density tell us? Why do some reactions need a catalyst? How can we predict which bond breaks first?"
+ },
+ {
+  "language": "en",
+  "kind": "slide",
+  "characters": 126,
+  "wrong": 0,
+  "seconds": 1.43,
+  "text": "Gradient descent takes small steps downhill. If the learning rate is too large, it overshoots the minimum; if it is too small, training takes forever.",
+  "read": "Gradient descent takes small steps downhill. If the learning rate is too large, it overshoots the minimum; if it is too small, training takes forever."
+ },
+ {
+  "language": "en",
+  "kind": "slide",
+  "characters": 110,
+  "wrong": 0,
+  "seconds": 1.53,
+  "text": "Homework 3 is due on Friday, October 16, at 5 p.m. Late submissions lose 10% per day. Office hours: Tuesday 14:00–16:00, Room B-204.",
+  "read": "Homework 3 is due on Friday, October 16, at 5 p.m. Late submissions lose 10% per day. Office hours: Tuesday 14:00-16:00, Room B-204."
+ },
+ {
+  "language": "en",
+  "kind": "small",
+  "characters": 176,
+  "wrong": 0,
+  "seconds": 0.34,
+  "text": "Participants gave written informed consent before the experiment. Of the 128 people who enrolled, 9 withdrew and 4 were excluded because their recordings were incomplete, leaving 115 for the final analysis.",
+  "read": "Participants gave written informed consent before the experiment. Of the 128 people who enrolled, 9 withdrew and 4 were excluded because their recordings were incomplete, leaving 115 for the final analysis."
+ },
+ {
+  "language": "en",
+  "kind": "small",
+  "characters": 153,
+  "wrong": 0,
+  "seconds": 0.31,
+  "text": "We thank the reviewers for their careful reading. In response to the second comment, we repeated the simulation with a finer mesh and found that the peak stress changed by less than 2%.",
+  "read": "We thank the reviewers for their careful reading. In response to the second comment, we repeated the simulation with a finer mesh and found that the peak stress changed by less than 2%."
+ },
+ {
+  "language": "en",
+  "kind": "small",
+  "characters": 148,
+  "wrong": 0,
+  "seconds": 0.34,
+  "text": "Corrosion resistance depends on the passive film. In chloride solutions the film breaks down locally, and pits begin to grow at manganese sulfide inclusions near the surface.",
+  "read": "Corrosion resistance depends on the passive film. In chloride solutions the film breaks down locally, and pits begin to grow at manganese sulfide inclusions near the surface."
+ },
+ {
+  "language": "en",
+  "kind": "scan",
+  "characters": 185,
+  "wrong": 0,
+  "seconds": 1.0,
+  "text": "The microscope had been left uncovered overnight, and a thin layer of dust had settled on the stage. She wiped it carefully, placed the first slide under the clips and turned the coarse focus until the grains came into view.",
+  "read": "The microscope had been left uncovered overnight, and a thin layer of dust had settled on the stage. She wiped it carefully, placed the first slide under the clips and turned the coarse focus until the grains came into view."
+ },
+ {
+  "language": "en",
+  "kind": "scan",
+  "characters": 149,
+  "wrong": 0,
+  "seconds": 0.77,
+  "text": "Every alloy has a history. The way it was melted, cast, rolled and cooled is written into its structure, and a trained eye can read that history long after the furnace has gone cold.",
+  "read": "Every alloy has a history. The way it was melted, cast, rolled and cooled is written into its structure, and a trained eye can read that history long after the furnace has gone cold."
+ },
+ {
+  "language": "en",
+  "kind": "scan",
+  "characters": 154,
+  "wrong": 0,
+  "seconds": 0.76,
+  "text": "It is a mistake to think that a theory must be complicated in order to be useful. The most successful ones can often be written on the back of an envelope, and explained to a patient friend.",
+  "read": "It is a mistake to think that a theory must be complicated in order to be useful. The most successful ones can often be written on the back of an envelope, and explained to a patient friend."
+ },
+ {
+  "language": "de",
+  "kind": "column",
+  "characters": 174,
+  "wrong": 0,
+  "seconds": 0.51,
+  "text": "Die Härte des Werkstoffs nimmt mit steigendem Kohlenstoffgehalt zu, während die Zähigkeit abnimmt. Für Bauteile, die Stößen ausgesetzt sind, wählt man deshalb häufig einen Kompromiss aus beiden Größen.",
+  "read": "Die Härte des Werkstoffs nimmt mit steigendem Kohlenstoffgehalt zu, während die Zähigkeit abnimmt. Für Bauteile, die Stößen ausgesetzt sind, wählt man deshalb häufig einen Kompromiss aus beiden Größen."
+ },
+ {
+  "language": "fr",
+  "kind": "column",
+  "characters": 168,
+  "wrong": 0,
+  "seconds": 0.47,
+  "text": "Les mesures ont été répétées trois fois afin de réduire l'erreur expérimentale. Les résultats montrent que la température joue un rôle essentiel, même lorsque la durée du traitement est très courte.",
+  "read": "Les mesures ont été répétées trois fois afin de réduire l'erreur expérimentale. Les résultats montrent que la température joue un rôle essentiel, même lorsque la durée du traitement est très courte."
+ },
+ {
+  "language": "ja",
+  "kind": "slide",
+  "characters": 59,
+  "wrong": 0,
+  "seconds": 1.32,
+  "text": "同じ量を何度測定しても、結果が完全に一致することはありません。小さな誤差がたくさん重なると、釣り鐘型の曲線になります。",
+  "read": "同じ量を何度測定しても、結果が完全に一致することはありません。小さな誤差がたくさん重なると、釣り鐘型の曲線になります。"
+ },
+ {
+  "language": "ja",
+  "kind": "column",
+  "characters": 50,
+  "wrong": 0,
+  "seconds": 0.31,
+  "text": "試料は電気炉で一時間加熱した後、水中で急冷した。硬さ試験は室温で行い、五回の測定の平均値を採用した。",
+  "read": "試料は電気炉で一時間加熱した後、水中で急冷した。硬さ試験は室温で行い、五回の測定の平均値を採用した。"
+ },
+ {
+  "language": "zh-Hant",
+  "kind": "column",
+  "characters": 52,
+  "wrong": 0,
+  "seconds": 0.33,
+  "text": "重複測量同一個量，每次的結果都不會完全相同。這些誤差是隨機的，許多微小的誤差加在一起，就會形成鐘形曲線。",
+  "read": "重複測量同一個量，每次的結果都不會完全相同。這些誤差是隨機的，許多微小的誤差加在一起，就會形成鐘形曲線。"
+ },
+ {
+  "language": "zh-Hant",
+  "kind": "scan",
+  "characters": 51,
+  "wrong": 0,
+  "seconds": 0.6,
+  "text": "金相試樣經過研磨和拋光之後，表面像鏡子一樣光亮，這時在顯微鏡下幾乎看不到任何組織，必須先用侵蝕劑處理。",
+  "read": "金相試樣經過研磨和拋光之後，表面像鏡子一樣光亮，這時在顯微鏡下幾乎看不到任何組織，必須先用侵蝕劑處理。"
+ },
+ {
+  "language": "zh-Hans",
+  "kind": "slide",
+  "characters": 46,
+  "wrong": 0,
+  "seconds": 0.94,
+  "text": "梯度下降每次只向下走一小步。学习率太大，会越过最低点；学习率太小，训练就会慢得让人失去耐心。",
+  "read": "梯度下降每次只向下走一小步。学习率太大，会越过最低点；学习率太小，训练就会慢得让人失去耐心。"
+ },
+ {
+  "language": "zh-Hans",
+  "kind": "small",
+  "characters": 54,
+  "wrong": 0,
+  "seconds": 0.26,
+  "text": "实验开始前，所有参与者都签署了知情同意书。共有一百二十八人报名，其中九人中途退出，四人因记录不完整而被排除。",
+  "read": "实验开始前，所有参与者都签署了知情同意书。共有一百二十八人报名，其中九人中途退出，四人因记录不完整而被排除。"
+ }
+]

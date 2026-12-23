@@ -42,8 +42,8 @@ final class CaptionOverlay: NSPanel {
         host.sizingOptions = []
         contentView = host
         adjusting = true
-        if !setFrameUsingName("PicralCaptionOverlay") { dock(.bottom, animate: false) }
-        setFrameAutosaveName("PicralCaptionOverlay")
+        if !setFrameUsingName("CaterpretCaptionOverlay") { dock(.bottom, animate: false) }
+        setFrameAutosaveName("CaterpretCaptionOverlay")
         adjusting = false
         applyLock()
         // The lock can also be flipped from the menu bar or the home window.
@@ -830,11 +830,11 @@ final class TranscriptWindow: NSWindow {
         minSize = NSSize(width: 460, height: 340)
         contentView = NSHostingView(rootView: TranscriptView(engine: engine, prefs: engine.prefs, window: self)
             .panelSurface(.windowBackground)
-            .picralStyle()
+            .caterpretStyle()
             .ignoresSafeArea())
         Theme.paint(self)
-        if !setFrameUsingName("PicralTranscript") { center() }
-        setFrameAutosaveName("PicralTranscript")
+        if !setFrameUsingName("CaterpretTranscript") { center() }
+        setFrameAutosaveName("CaterpretTranscript")
     }
 }
 
@@ -873,7 +873,7 @@ private struct TranscriptView: View {
 
     private var subtitle: String {
         let pair = prefs.language.title + (prefs.translates ? " → \(prefs.target.title)" : "")
-        return T("\(engine.lines.count) 句 · \(pair) · 結束 Picral 就清掉")
+        return T("\(engine.lines.count) 句 · \(pair) · 結束 Caterpret 就清掉")
     }
 
     // MARK: controls

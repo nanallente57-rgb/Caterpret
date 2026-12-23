@@ -72,7 +72,7 @@ struct Tategaki: View {
         }
         return out
     }
-    private static let pair = NSAttributedString.Key("picral.pair")
+    private static let pair = NSAttributedString.Key("caterpret.pair")
 
     /// The line runs down from (0, 0), its middle on x = 0
     private static func draw(_ l: CTLine, _ font: CTFont, _ g: CGContext) {

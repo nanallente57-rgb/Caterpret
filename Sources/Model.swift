@@ -69,7 +69,7 @@ enum Cache {
         let fm = FileManager.default
         let temp = (try? fm.contentsOfDirectory(at: fm.temporaryDirectory, includingPropertiesForKeys: nil)) ?? []
         return ((try? fm.contentsOfDirectory(at: Settings.cacheDir, includingPropertiesForKeys: nil)) ?? [])
-            + temp.filter { url in url.lastPathComponent.hasPrefix("Picral-") }
+            + temp.filter { url in url.lastPathComponent.hasPrefix("Caterpret-") }
             + [Settings.lastCaptureURL, Diag.url]
     }
     static func size() -> Int64 { targets().reduce(0) { $0 + diskSize($1) } }

@@ -37,11 +37,11 @@ cp "$SITE"/transformers/models/*.py "$LIB/site-packages/transformers/models/"
 mkdir -p "$LIB/site-packages/mlx_vlm/models"; cp "$SITE"/mlx_vlm/models/*.py "$LIB/site-packages/mlx_vlm/models/"
 for m in $VLM_MODELS; do rsync -a --exclude __pycache__ "$SITE/mlx_vlm/models/$m" "$LIB/site-packages/mlx_vlm/models/"; done
 
-cp "$FW/Resources/Python.app/Contents/MacOS/Python" "$DEST/bin/PicralEngine"
+cp "$FW/Resources/Python.app/Contents/MacOS/Python" "$DEST/bin/CaterpretEngine"
 cp "$FW/Python" "$DEST/lib/libpython$V.dylib"; cp "$FW"/lib/lib{ssl,crypto}.3.dylib "$DEST/lib/"
-chmod -R u+w "$DEST"; chmod +x "$DEST/bin/PicralEngine"
+chmod -R u+w "$DEST"; chmod +x "$DEST/bin/CaterpretEngine"
 
-binaries() { find "$DEST" -type f \( -name '*.so' -o -name '*.dylib' -o -name PicralEngine \) }
+binaries() { find "$DEST" -type f \( -name '*.so' -o -name '*.dylib' -o -name CaterpretEngine \) }
 binaries | while read -r f; do                       # Apple silicon only, and no path back to the installed Python
   [[ "$(lipo -archs "$f")" == *" "* ]] && { lipo "$f" -thin arm64 -output "$f.thin"; mv "$f.thin" "$f"; }
   for l in $(otool -L "$f" | awk '{print $1}' | grep "^$FW" | sort -u); do
@@ -53,6 +53,6 @@ binaries | while read -r f; do                       # Apple silicon only, and n
 done
 bad=$(binaries | tr '\n' '\0' | xargs -0 otool -L | grep -v ':$' | grep 'Python.framework' || true)
 [[ -z $bad ]] || { echo "Still linked to the installed Python:"; echo "$bad"; exit 1; }
-PYTHONHOME="$DEST" "$DEST/bin/PicralEngine" -m compileall -q -j 0 -s "$DEST" -p Picral/python --invalidation-mode unchecked-hash "$LIB" >/dev/null || true
+PYTHONHOME="$DEST" "$DEST/bin/CaterpretEngine" -m compileall -q -j 0 -s "$DEST" -p Caterpret/python --invalidation-mode unchecked-hash "$LIB" >/dev/null || true
 print -r -- "$KEY" > "$DEST/.key"
 echo "Python is ready: $(du -sh "$DEST" | cut -f1 | tr -d ' ')"

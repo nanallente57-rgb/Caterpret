@@ -118,7 +118,7 @@ extension View {
 
     /// 整個視窗的內容都套這個：強調色、深淺色；換風格或換語言時整個重畫（資料都在 model 裡，不會掉）
     /// 設定視窗換配色時不重畫：打到一半的金鑰和角色的動作都在畫面裡
-    func picralStyle(redraw: Bool = true) -> some View { modifier(PicralStyle(redraw: redraw)) }
+    func caterpretStyle(redraw: Bool = true) -> some View { modifier(CaterpretStyle(redraw: redraw)) }
 
     /// 側邊欄底色和圖示顏色（外部風格才換；側邊欄的圖示系統預設用系統強調色，要另外指定）
     @ViewBuilder func sidebarSurface() -> some View {
@@ -136,7 +136,7 @@ private struct PanelSurface: View {
     var body: some View { ZStack { VisualEffect(material: material); look.now.paper?.opacity(0.65) } }
 }
 
-private struct PicralStyle: ViewModifier {
+private struct CaterpretStyle: ViewModifier {
     let redraw: Bool
     private let look = LookNow()
     @AppStorage("uiLanguage") private var language = "zh-Hant"

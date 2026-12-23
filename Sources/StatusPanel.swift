@@ -24,7 +24,7 @@ final class StatusPanel: NSPanel {
         isOpaque = false
         hasShadow = false
         animationBehavior = .utilityWindow
-        let host = NSHostingController(rootView: StatusView(model: model) { [weak self] in self?.dismiss() }.picralStyle())
+        let host = NSHostingController(rootView: StatusView(model: model) { [weak self] in self?.dismiss() }.caterpretStyle())
         host.sizingOptions = [.preferredContentSize]
         contentViewController = host
     }
@@ -125,13 +125,13 @@ struct StatusView: View {
         HStack(spacing: 10) {
             CatIcon(coat: look.now.cat).frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 0) {
-                Text("Picral").font(Theme.titleFont(15))
+                Text("Caterpret").font(Theme.titleFont(15))
                 if model.liveRunning { Text(T("聽聲翻譯進行中")).font(.caption).foregroundStyle(.tint) }
             }
             Spacer()
             iconButton("macwindow", help: T("打開主視窗")) { model.actions.showMain() }
             iconButton("gearshape", help: T("設定")) { model.actions.showSettings(nil) }
-            iconButton("power", help: T("結束 Picral")) { NSApp.terminate(nil) }.keyboardShortcut("q")
+            iconButton("power", help: T("結束 Caterpret")) { NSApp.terminate(nil) }.keyboardShortcut("q")
         }
     }
 

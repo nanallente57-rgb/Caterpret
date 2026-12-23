@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Picral's own code and icons are under the MIT License. It includes or downloads the work of others:
+Caterpret's own code and icons are under the MIT License. It includes or downloads the work of others:
 
 | | License | |
 |---|---|---|
@@ -13,8 +13,8 @@ Picral's own code and icons are under the MIT License. It includes or downloads 
 
 ## Python packages in the app
 
-Only the parts that Picral uses are included. The full license texts are in the app, in
-`Picral.app/Contents/Resources/python/lib/python3.14/site-packages/<package>.dist-info`.
+Only the parts that Caterpret uses are included. The full license texts are in the app, in
+`Caterpret.app/Contents/Resources/python/lib/python3.14/site-packages/<package>.dist-info`.
 
 | | License | |
 |---|---|---|

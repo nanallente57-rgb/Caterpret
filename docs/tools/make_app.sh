@@ -2,9 +2,9 @@
 # A copy of the app that photographs itself, for the README pictures: make_app.sh <work folder> [bundle id]
 # It needs the Screen Recording permission; give the bundle id of an app signed with the same certificate that has it.
 set -euo pipefail
-NAME=Picral; W=${1:A}; ID=${2:-app.picral.Picral}; ROOT=${0:A:h:h:h}; SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+NAME=Caterpret; W=${1:A}; ID=${2:-app.caterpret.Caterpret}; ROOT=${0:A:h:h:h}; SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
 rm -rf "$W/src" "$W/$NAME.app"; mkdir -p "$W/src" "$W/$NAME.app/Contents/MacOS" "$W/$NAME.app/Contents/Resources"
-cp -R "$ROOT/Sources" "$ROOT/l10n" "$W/src/"; sed "s/app\.picral\.Picral/$ID/" "$ROOT/Resources/Info.plist" > "$W/src/Info.plist"
+cp -R "$ROOT/Sources" "$ROOT/l10n" "$W/src/"; sed "s/app\.caterpret\.Caterpret/$ID/" "$ROOT/Resources/Info.plist" > "$W/src/Info.plist"
 cp "${0:A:h}/Snapshot.swift" "$W/src/Sources/UISnapshot.swift"
 python3 - "$W/src/Sources/main.swift" <<'P'
 import sys
@@ -49,5 +49,5 @@ swiftc -Onone -sdk $SDK -target arm64-apple-macos26.0 "$W"/src/Sources/*.swift -
 swiftc -sdk $SDK "$W/src/l10n/hans.swift" -o "$W/hans"
 python3 -B "$W/src/l10n/build.py" "$W/hans" "$A/Resources" > /dev/null
 cp "$W/src/Info.plist" "$A/"; cp "$ROOT"/Resources/{temml.min.js,StatusIcon*.png,AppIcon.icns} "$ROOT/engine/ocr_server.py" "$A/Resources/"; cp -R "$ROOT/Resources/mascots" "$A/Resources/"; ln -s "$ROOT/build.noindex/python" "$A/Resources/python"
-codesign --force --sign "$(<"$ROOT/.signing")" --options runtime --entitlements "$ROOT/Resources/Picral.entitlements" --timestamp=none "$W/$NAME.app"
+codesign --force --sign "$(<"$ROOT/.signing")" --options runtime --entitlements "$ROOT/Resources/Caterpret.entitlements" --timestamp=none "$W/$NAME.app"
 echo "built $W/$NAME.app"

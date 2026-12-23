@@ -91,11 +91,11 @@ final class PaddleRecognizer: Recognizer {
         p.executableURL = URL(fileURLWithPath: python)
         p.arguments = ["-I", "-B", script.path, "--model", Settings.localModel, "--idle-minutes", String(Settings.localIdleMinutes)]
         var env = ProcessInfo.processInfo.environment
-        env["PICRAL_TOKEN"] = token
-        env["PICRAL_PARENT_PID"] = String(getpid())   // helper exits if this app dies
+        env["CATERPRET_TOKEN"] = token
+        env["CATERPRET_PARENT_PID"] = String(getpid())   // helper exits if this app dies
         env["HF_HUB_OFFLINE"] = "1"          // the helper never goes online
         env["TRANSFORMERS_OFFLINE"] = "1"
-        // Caches go to ~/Library/Caches/app.picral.Picral, not ~/.cache.
+        // Caches go to ~/Library/Caches/app.caterpret.Caterpret, not ~/.cache.
         env["HF_HOME"] = Settings.cacheDir.appendingPathComponent("hf").path
         p.environment = env
         let out = Pipe()
@@ -119,7 +119,7 @@ final class PaddleRecognizer: Recognizer {
                     }
                 }
                 Diag.log("engine did not start: \(String(data: buffer, encoding: .utf8)?.suffix(300) ?? "")")
-                cont.resume(throwing: SnipError.engine(T("模型沒有打開成功。請結束 Picral，重新打開再試一次。")))
+                cont.resume(throwing: SnipError.engine(T("模型沒有打開成功。請結束 Caterpret，重新打開再試一次。")))
             }
         }
         return port

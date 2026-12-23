@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Picral</string>
+	<string>Caterpret</string>
 	<key>CFBundleExecutable</key>
-	<string>Picral</string>
+	<string>Caterpret</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.picral.Picral</string>
+	<string>app.caterpret.Caterpret</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>zh-Hant</string>
@@ -19,24 +19,24 @@
 		<string>en</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Picral</string>
+	<string>Caterpret</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1</string>
+	<string>1.2</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>app.picral.Picral</string>
+			<string>app.caterpret.Caterpret</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>picral</string>
+				<string>caterpret</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>

@@ -1,6 +1,6 @@
-"""Picral local OCR helper.
+"""Caterpret local OCR helper.
 
-Started by Picral on demand, listens on 127.0.0.1 only, answers
+Started by Caterpret on demand, listens on 127.0.0.1 only, answers
 POST /ocr {"image": "/path/to.png", "task": "formula"|"text"} with {"latex": ...}
 (for "text" it is plain text), and exits after --idle-minutes without requests.
 Runs fully offline (HF_HUB_OFFLINE=1).
@@ -27,7 +27,7 @@ model, processor = load(args.model)
 config = model.config
 # PaddleOCR-VL's trained task prompts; anything else falls back to --prompt.
 TASK_PROMPTS = {"formula": "Formula Recognition:", "text": "OCR:"}
-TOKEN = os.environ.get("PICRAL_TOKEN", "")
+TOKEN = os.environ.get("CATERPRET_TOKEN", "")
 last_used = time.time()
 busy = threading.Lock()
 
@@ -71,11 +71,11 @@ class Handler(BaseHTTPRequestHandler):
 server = HTTPServer(("127.0.0.1", 0), Handler)
 
 
-PARENT = int(os.environ.get("PICRAL_PARENT_PID", "0"))
+PARENT = int(os.environ.get("CATERPRET_PARENT_PID", "0"))
 
 
 def parent_alive():
-    if os.getppid() == 1:  # re-parented to launchd: Picral is gone
+    if os.getppid() == 1:  # re-parented to launchd: Caterpret is gone
         return False
     try:
         os.kill(PARENT, 0) if PARENT else None
@@ -89,7 +89,7 @@ def parent_alive():
 def idle_watch():
     while True:
         time.sleep(15)
-        if not parent_alive():  # Picral quit or was killed
+        if not parent_alive():  # Caterpret quit or was killed
             os._exit(0)
         if not busy.locked() and time.time() - last_used > args.idle_minutes * 60:
             os._exit(0)

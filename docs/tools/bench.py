@@ -27,8 +27,8 @@ def shoot(mathml, name):
 
 
 src = convert([t for _, t in F]); shoot([r["mathml"] for r in src], "original")
-env = {**os.environ, "PICRAL_TOKEN": "bench", "PICRAL_PARENT_PID": str(os.getpid()), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HOME": str(W / "hf")}
-srv = subprocess.Popen([ROOT / "build.noindex/python/bin/PicralEngine", "-I", "-B", ROOT / "engine/ocr_server.py", "--model", SUP / "models/PaddleOCR-VL-1.6-5bit"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, text=True)
+env = {**os.environ, "CATERPRET_TOKEN": "bench", "CATERPRET_PARENT_PID": str(os.getpid()), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_HOME": str(W / "hf")}
+srv = subprocess.Popen([ROOT / "build.noindex/python/bin/CaterpretEngine", "-I", "-B", ROOT / "engine/ocr_server.py", "--model", SUP / "models/PaddleOCR-VL-1.6-5bit"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, text=True)
 try:
     port = srv.stdout.readline().split()[1]
 
